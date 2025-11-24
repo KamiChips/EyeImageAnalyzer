@@ -17,6 +17,11 @@ app.get("/", async (req: Request, res: Response)=>{
 import roleRoutes from "./Routes/RoleRoute.js";
 app.use("/api", roleRoutes);
 
+// ERROR HANDLING MIDDLEWARE
+import errorHandling from "./Middlewares/errorHnadler.js";
+app.use(errorHandling);
+
+
 app.listen(PORT, ()=>{
     console.log("Server running on http://localhost:"+PORT);
 });
