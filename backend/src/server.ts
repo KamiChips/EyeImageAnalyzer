@@ -13,6 +13,10 @@ app.get("/", async (req: Request, res: Response)=>{
     res.send('The database name is: ' + result.rows[0].current_database);
 });
 
+// ROUTES
+import roleRoutes from "./Routes/RoleRoute.js";
+app.use("/api", roleRoutes);
+
 app.listen(PORT, ()=>{
     console.log("Server running on http://localhost:"+PORT);
 });
