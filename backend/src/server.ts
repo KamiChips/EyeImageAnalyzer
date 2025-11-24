@@ -1,9 +1,16 @@
 import express, {type Request, type Response} from "express";
+import * as dotenv from 'dotenv';
+import pool from "./Config/db.js";
+
 const app = express();
 const PORT = 3000;
 
-app.get("/", (req: Request, res: Response)=>{
-    res. send("Hello World from ts!");
+dotenv.config();
+
+// test postgres connetion
+app.get("/", async (req: Request, res: Response)=>{
+    const result = await pool.query("SELECT current_database()");
+    res.send('The database name is: ' + result.rows[0].current_database);
 });
 
 app.listen(PORT, ()=>{
