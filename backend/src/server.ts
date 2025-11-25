@@ -2,6 +2,12 @@ import express, {type Request, type Response} from "express";
 import * as dotenv from 'dotenv';
 import pool from "./Config/db.js";
 
+import errorHandling from "./Middlewares/errorHnadler.js";
+
+import createRoleTable from "./Data/createRoleTable.js";
+
+import roleRoutes from "./Routes/RoleRoute.js";
+
 const app = express();
 const PORT = 3000;
 
@@ -14,13 +20,13 @@ app.get("/", async (req: Request, res: Response)=>{
 });
 
 // ROUTES
-import roleRoutes from "./Routes/RoleRoute.js";
 app.use("/api", roleRoutes);
 
 // ERROR HANDLING MIDDLEWARE
-import errorHandling from "./Middlewares/errorHnadler.js";
 app.use(errorHandling);
 
+// crate tables before starting server
+createRoleTable();
 
 app.listen(PORT, ()=>{
     console.log("Server running on http://localhost:"+PORT);
