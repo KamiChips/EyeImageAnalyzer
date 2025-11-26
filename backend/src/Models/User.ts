@@ -20,7 +20,7 @@ export async function createUsersTable(): Promise<void> {
         lastname TEXT NOT NULL,
         email TEXT NOT NULL,
         passwordHash TEXT NOT NULL,
-        active BOOLEAN NOT NULL DEFAULT TRUE,
+        active BOOLEAN NOT NULL DEFAULT TRUE
     );`;
     await pool.query(sql);
 }
