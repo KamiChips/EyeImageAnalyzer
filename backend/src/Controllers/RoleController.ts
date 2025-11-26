@@ -1,13 +1,5 @@
 import { createRoleService, deleteRoleService, getAllRolesService, updateRoleService, getRoleByIdService } from "../Models/Role.js";
-
-// standardized response function
-const handleResponse = (res: any, status: any, message: string, data: any = null) => {
-    res.status(status).json({
-        status,
-        message,
-        data,
-    });
-};
+import handleResponse from "../Middlewares/responseHandler.js";
 
 export const createRole = async (req:any, res:any, next:any) => {
     const role_name = req.body.role_name;

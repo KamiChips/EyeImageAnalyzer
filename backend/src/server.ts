@@ -4,9 +4,14 @@ import pool from "./Config/db.js";
 
 import errorHandling from "./Middlewares/errorHnadler.js";
 
-import createRoleTable from "./Data/createRoleTable.js";
-
+// routes
 import roleRoutes from "./Routes/RoleRoute.js";
+import userRoutes from "./Routes/UserRoutes.js";
+
+// tables
+import { createUsersTable } from "./Models/User.js";
+import { createRolesTable } from "./Models/Role.js";
+
 
 const app = express();
 const PORT = 3000;
@@ -21,12 +26,14 @@ app.get("/", async (req: Request, res: Response)=>{
 
 // ROUTES
 app.use("/api", roleRoutes);
+app.use("/api", userRoutes);
 
 // ERROR HANDLING MIDDLEWARE
 app.use(errorHandling);
 
-// crate tables before starting server
-createRoleTable();
+// create tables if not exists before starting server
+createRolesTable();
+createUsersTable();
 
 app.listen(PORT, ()=>{
     console.log("Server running on http://localhost:"+PORT);
