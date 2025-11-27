@@ -24,7 +24,7 @@ const PasswordField : React.FC<CustomPasswordProps> = ({label, sx, ...props}) =>
 
     return(
 
-        <FormControl variant='outlined' fullWidth>
+        <FormControl variant='outlined' fullWidth required>
             <InputLabel htmlFor="outlined-adornment-password">{label}</InputLabel>
             <OutlinedInput 
             id="outlined-adornment-password"

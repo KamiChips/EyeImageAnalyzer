@@ -19,6 +19,7 @@ export default function InputTextField({label}:CustomInputProps){
                 className='w-full'
             >
             <TextField
+                required
                 label={label}
                 variant="outlined"
                 color="primary"

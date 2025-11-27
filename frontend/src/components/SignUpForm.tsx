@@ -76,6 +76,7 @@ export default function SignUpForm(){
             onChange={(e : React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
             />
             <PasswordField 
+            required
             label="Contraseña"
             value={password}
             onChange={(e) => setPassword(e.target.value)}

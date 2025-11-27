@@ -12,7 +12,7 @@ export default function Selector({ value, onChange }: SelectorProps) {
 
   return (
     <Box>
-      <FormControl sx={{ width: "100%" }}>
+      <FormControl required sx={{ width: "100%" }}>
         <InputLabel id="rol-select">Rol</InputLabel>
         <Select
           labelId="rol-select"
