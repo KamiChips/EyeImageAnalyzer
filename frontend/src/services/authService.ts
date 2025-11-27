@@ -2,8 +2,9 @@ import axios from "axios";
 
 const API_URL = import.meta.env.BASE_API_URL;
 
-export const loginRequest = (email: string, password: string) => {
-    return axios.post(`${API_URL}/auth/login`, {email,password});
+export const loginRequest = async (email: string, password: string) => {
+    const res = await axios.post(`${API_URL}/auth/login`, {email,password});
+    return res.data;
 };
 
 export const signUpRequest = (data: {
@@ -15,3 +16,4 @@ export const signUpRequest = (data: {
 }) => {
     return axios.post(`${API_URL}/auth/signup`, data);
 };
+
