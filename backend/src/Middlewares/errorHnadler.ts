@@ -7,7 +7,6 @@ const errorHandling = (err:any, req:any, res:any, next:any) => {
     res.status(statusCode).json({
         status: statusCode,
         messeage: err.message || "Internal Server Error",
-        error: err.message,
     })
 }
 

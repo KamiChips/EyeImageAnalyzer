@@ -8,11 +8,13 @@ import errorHandling from "./Middlewares/errorHnadler.js";
 import roleRoutes from "./Routes/RoleRoute.js";
 import userRoutes from "./Routes/UserRoutes.js";
 import userRoleRoutes from "./Routes/UserRoleRoutes.js";
+import PatientKeyRoutes from "./Routes/PatientKeyRoutes.js";
 
 // tables
 import { createUsersTable } from "./Models/User.js";
 import { createRolesTable } from "./Models/Role.js";
 import { createUserRoleTable } from "./Models/UserRole.js";
+import { createPatientKeyTable } from "./Models/PatientKey.js";
 
 
 const app = express();
@@ -27,10 +29,13 @@ app.get("/", async (req: Request, res: Response)=>{
 });
 
 // ROUTES
+const api = "/api";
 app.use(express.json());
-app.use("/api", roleRoutes);
-app.use("/api", userRoutes);
-app.use('/api', userRoleRoutes);
+app.use(api, roleRoutes);
+app.use(api, userRoutes);
+app.use(api, userRoleRoutes);
+app.use(api, PatientKeyRoutes);
+
 
 // ERROR HANDLING MIDDLEWARE
 app.use(errorHandling);
@@ -39,6 +44,7 @@ app.use(errorHandling);
 createRolesTable();
 createUsersTable();
 createUserRoleTable();
+createPatientKeyTable();
 
 // start server
 app.listen(PORT, ()=>{
