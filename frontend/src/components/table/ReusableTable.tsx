@@ -1,0 +1,104 @@
+import { Box, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, TextField, Typography } from "@mui/material";
+import { useMemo, useState, type JSX } from "react";
+
+export interface Column<T> {
+    id: keyof T;
+    label: string;
+    minWidth?: number;
+    align?: "right" | "left" | "center";
+    format?: (value:any) => string;
+}
+
+interface TableProps<T> {
+    title: string;
+    columns: readonly Column<T>[];
+    rows: T[];
+    searchableField?: keyof T;
+    actionColumn?: (row: T) => JSX.Element;
+}
+
+export default function ReusableTable<T extends Record<string,any>>({
+    title, columns, rows, searchableField, actionColumn
+}: TableProps<T>){
+    const[page, setPage] = useState(0);
+    const [rowsPerPage, setRowsPerPage] = useState(10);
+    const [search, setSearch] = useState("");
+    
+    const filteredRows = useMemo(() => {
+        if(!searchableField || search.trim() === "") return rows;
+
+        return rows.filter((r) =>
+        r[searchableField]?.toString()?.toLowerCase().includes(search.toLowerCase())
+    );
+    }, [rows, search, searchableField]);
+
+    return(
+        <Paper sx={{width: '100%', overflow: "hidden", p:2}}>
+            <Typography variant="h5" fontWeight="bold" mb={2} >
+                {title}
+            </Typography>
+            {searchableField && (
+                <Box mb={2}>
+                    <TextField
+                    fullWidth
+                    label={`Buscar por ${String(searchableField)}`}
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    />
+                </Box>
+            )}
+            <TableContainer sx={{maxHeight: 500}}>
+                <Table stickyHeader>
+                    <TableHead>
+                        <TableRow>
+                            {columns.map((col) => (
+                                <TableCell
+                                key={String(col.id)}
+                                style={{minWidth: col.minWidth}}
+                                align={col.align}
+                                >
+                                    {col.label}
+                                </TableCell>
+                            ))}
+                            {actionColumn && <TableCell align="center">Acciones</TableCell>}
+                        </TableRow>
+                    </TableHead>
+
+                    <TableBody>
+                        {filteredRows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                        .map((row, idx) => (
+                            <TableRow hover key={idx}>
+                                {columns.map((col)=>{
+                                    const value = row[col.id];
+                                    return(
+                                        <TableCell key={String(col.id)} align={col.align}>
+                                            {col.format ? col.format(value) : value}
+                                        </TableCell>
+                                    );
+                                })}
+                                {actionColumn && (
+                                    <TableCell align="center">{actionColumn(row)}</TableCell>
+                                )}
+
+                            </TableRow>
+                        ))}
+                    </TableBody>
+
+                </Table>
+            </TableContainer>
+
+            <TablePagination
+            component="div"
+            rowsPerPageOptions={[10, 25, 50]}
+            count={filteredRows.length}
+            rowsPerPage={rowsPerPage}
+            page={page}
+            onPageChange={(_, newPage) => setPage(newPage)}
+            onRowsPerPageChange={(e) => {
+                setRowsPerPage(+e.target.value);
+                setPage(0);
+            }}
+            />
+        </Paper>
+    )
+}

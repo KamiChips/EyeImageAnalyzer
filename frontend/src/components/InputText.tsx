@@ -17,6 +17,7 @@ export default function InputTextField({ label, type, value, onChange }: CustomI
             className='w-full'
         >
             <TextField
+                required
                 label={label}
                 type={type}
                 value={value}

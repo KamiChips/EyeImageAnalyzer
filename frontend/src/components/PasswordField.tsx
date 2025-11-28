@@ -1,43 +1,54 @@
-import { FormControl, IconButton, InputAdornment, InputLabel, OutlinedInput, type OutlinedInputProps } from "@mui/material";
+import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { OutlinedInput, FormControl, IconButton, InputAdornment, InputLabel} from "@mui/material";
+import type { OutlinedInputProps } from "@mui/material";
 import React from "react";
-import {Visibility, VisibilityOff} from '@mui/icons-material';
 
-
-interface PasswordProps extends OutlinedInputProps{
-    label: string;
+interface CustomPasswordProps extends OutlinedInputProps{
+    label : string;
 }
 
-export default function PasswordField({label, ...rest}:PasswordProps){
-    const[showPassword, setShowPassword] = React.useState(false);
-    const handleClickShowPassword = () => setShowPassword((show) => !show);
-    const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) =>{
-        event.preventDefault();
-    }
 
+const PasswordField : React.FC<CustomPasswordProps> = ({label, sx, ...props}) => {
+
+    const[ showPassword, setShowPassword] = React.useState(false);
+
+    const handleClickShowPassword = () => setShowPassword((show) => !show);
+
+    const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
+        event.preventDefault();
+    };
+
+    const handleMouseUpPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
+        event.preventDefault();
+    };
 
     return(
-        <FormControl variant="outlined" fullWidth>
-            <InputLabel htmlFor="outlined-adornment-password">{label}
-            </InputLabel>
-            <OutlinedInput
+
+        <FormControl variant='outlined' fullWidth required>
+            <InputLabel htmlFor="outlined-adornment-password">{label}</InputLabel>
+            <OutlinedInput 
             id="outlined-adornment-password"
-            type={showPassword ? 'text' : 'password'}
-            label={label}
-            endAdornment={
+            type = {showPassword ? 'text' : 'password'}
+            endAdornment = {
                 <InputAdornment position="end">
                     <IconButton aria-label={
                         showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'
                     }
-                    onClick={handleClickShowPassword}
+                    onClick = {handleClickShowPassword}
                     onMouseDown={handleMouseDownPassword}
-                    edge="end"
-                    >
+                    onMouseUp={handleMouseUpPassword}
+                    edge = "end">
                         {showPassword ? <VisibilityOff /> : <Visibility />}
+
                     </IconButton>
                 </InputAdornment>
             }
-            {...rest}
+            {...props}
+            label = {label}
             />
-        </FormControl>    
+
+        </FormControl>
     );
-}
+};
+
+export default PasswordField;

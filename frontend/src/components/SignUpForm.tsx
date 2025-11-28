@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import InputTextField from "./InputText";
 import PasswordField from "./PasswordField";
 import ButtonCustom from "./Button";
 import Selector from "./Selector";
+import { useNavigate } from "react-router-dom";
+import { useSignup } from "../hooks/useSignUp";
+import SnackbarMsg from "./SnackbarMsg";
 
 
 
@@ -12,18 +15,48 @@ export default function SignUpForm(){
     const[apellido, setApellido] = useState("");
     const[email, setEmail] = useState("");
     const[password, setPassword] = useState("");
+    const[rol, setRol] = useState("");
+
+    const navigate = useNavigate();
+    const{signup, loading, errorMsg, successMsg} = useSignup();
+
+    const [snackbar, setSnackbar] = useState({
+        open: false,
+        message: "",
+        severity: "info" as "success" | "error" | "warning" | "info",
+    });
+
+    useEffect(() => {
+        if(errorMsg){
+            setSnackbar({
+                open: true,
+                message: errorMsg,
+                severity: "error",
+            });
+        }
+            if(successMsg){
+                setSnackbar({
+                    open:true,
+                    message: successMsg,
+                    severity: "success",
+                });
+                setTimeout(() => navigate("/"), 1500);
+            }
+        }, [errorMsg, successMsg, navigate]);
+
+
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) =>{
         e.preventDefault();
+
+        await signup({nombre, apellido, email, password, rol});
     }
     
 
     return(
-        <div className="w-full flex justify-center items-center">
-        <div className="bg-white rounded-3xl shadow-2xl p-14 w-full max-w-lg">
+        <>
+        <div className="bg-white  p-10 w-full max-w-lg mx-auto">
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <h1 color="#2E66D9" className="text-3xl font-semibold items-center justify-center">Bienvenido</h1>
-            <p className="items-center justify-center">Solicitar acceso</p>
             <InputTextField 
             label="Nombre"
             type="text"
@@ -43,19 +76,29 @@ export default function SignUpForm(){
             onChange={(e : React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
             />
             <PasswordField 
+            required
             label="Contraseña"
-            type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             />
-            <Selector />
+            <Selector
+            value={rol}
+            onChange={setRol}
+            />
             <ButtonCustom
-            label="Registrarse"
+            label={loading? "Registrando..." : "Registrarse"}
             type="submit"
             className="h-14"
             />
         </form>
         </div>
-        </div>
+
+        <SnackbarMsg 
+        open={snackbar.open}
+        onClose={() => setSnackbar({...snackbar, open:false})}
+        message={snackbar.message}
+        severity={snackbar.severity}
+        /> 
+        </>
     );
 }

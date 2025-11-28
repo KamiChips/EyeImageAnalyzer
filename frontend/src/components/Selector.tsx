@@ -1,29 +1,30 @@
 import { Box, FormControl, InputLabel, MenuItem, Select, type SelectChangeEvent } from "@mui/material";
-import { useState } from "react";
 
+interface SelectorProps {
+  value: string;
+  onChange: (value: string) => void;
+}
 
-export default function Selector(){
-    const[role, setRole] = useState("");
-    const handleChange = (event : SelectChangeEvent) => {
-        setRole(event.target.value as string);
-    }
+export default function Selector({ value, onChange }: SelectorProps) {
+  const handleChange = (event: SelectChangeEvent) => {
+    onChange(event.target.value as string);
+  };
 
-    return(
-        <Box>
-            <FormControl sx={{width:"100%"}}>
-                <InputLabel id="demo-simple-select-label">Rol</InputLabel>
-                <Select
-                labelId="demo-simple-select-label"
-                id="demo-simple-select"
-                value={role}
-                label="Rol"
-                onChange={handleChange}
-                >
-                 <MenuItem value={"Clinico"}>Clínico</MenuItem> 
-                 <MenuItem value={"Investigador"}>Investigador</MenuItem>  
-                </Select>
-            </FormControl>
-        </Box>
-
-    );
+  return (
+    <Box>
+      <FormControl required sx={{ width: "100%" }}>
+        <InputLabel id="rol-select">Rol</InputLabel>
+        <Select
+          labelId="rol-select"
+          id="rol-select-input"
+          value={value}
+          label="Rol"
+          onChange={handleChange}
+        >
+          <MenuItem value={"CLINICO"}>Clínico</MenuItem>
+          <MenuItem value={"INVESTIGADOR"}>Investigador</MenuItem>
+        </Select>
+      </FormControl>
+    </Box>
+  );
 }

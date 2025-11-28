@@ -4,7 +4,6 @@ import InputTextField from "./InputText";
 import PasswordField from "./PasswordField";
 import ButtonCustom from "./Button";
 import { loginRequest } from "../services/authService";
-import { useNavigate } from "react-router-dom";
 
 export default function LoginForm(){
     const[email, setEmail] = useState("");
@@ -15,7 +14,6 @@ export default function LoginForm(){
         severity: "error" as "success" | "error" | "warning" | "info",
     });
 
-    const  navigate = useNavigate();
 
     const handleSubmit = async (e : React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -54,9 +52,8 @@ export default function LoginForm(){
     };
     return(
         <>
-        <div className="bg-white rounded-t-4xl shadow-2xl p-6 w-full max-w-md mx-auto mt-10">
+        <div className="bg-white rounded-t-4xl p-10 w-full max-w-md mx-auto">
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                <h2 className="text-2xl text-black font-semibold items-center justify-center">Iniciar Sesión</h2>
                 <InputTextField 
                 label="Correo electrónico"
                 type="email"
@@ -65,25 +62,16 @@ export default function LoginForm(){
                 />
                 <PasswordField 
                 label="Contraseña"
-                type="password"
                 value={password}
                 onChange={(e)=> setPassword(e.target.value)}
                 />
                 <ButtonCustom 
                 label="Iniciar Sesión"
                 type="submit"
+                className="h-14"
                 />
                 
             </form>
-            <p className="text-center text-sm text-gray-600 mt-3">
-                ¿Aun no tienes cuenta?
-                <span
-                onClick={() => navigate("/signup")}
-                className="ml-1 text-blue-600 font-semibold hover:underline cursor-pointer"
-                >
-                    Regístrate
-                </span>
-            </p>
         </div>
             <SnackbarMsg 
                 open={snackbar.open}
