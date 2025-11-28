@@ -9,12 +9,14 @@ import roleRoutes from "./Routes/RoleRoute.js";
 import userRoutes from "./Routes/UserRoutes.js";
 import userRoleRoutes from "./Routes/UserRoleRoutes.js";
 import PatientKeyRoutes from "./Routes/PatientKeyRoutes.js";
+import ImageRoutes from "./Routes/ImageRoutes.js"
 
 // tables
 import { createUsersTable } from "./Models/User.js";
 import { createRolesTable } from "./Models/Role.js";
 import { createUserRoleTable } from "./Models/UserRole.js";
 import { createPatientKeyTable } from "./Models/PatientKey.js";
+import { createImagesTable } from "./Models/Image.js";
 
 
 const app = express();
@@ -35,6 +37,7 @@ app.use(api, roleRoutes);
 app.use(api, userRoutes);
 app.use(api, userRoleRoutes);
 app.use(api, PatientKeyRoutes);
+app.use(api, ImageRoutes);
 
 
 // ERROR HANDLING MIDDLEWARE
@@ -45,6 +48,7 @@ createRolesTable();
 createUsersTable();
 createUserRoleTable();
 createPatientKeyTable();
+createImagesTable();
 
 // start server
 app.listen(PORT, ()=>{
