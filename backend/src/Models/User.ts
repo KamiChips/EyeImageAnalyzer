@@ -45,7 +45,7 @@ export const getAllUsersService = async () => {
 }
 
 export const deleteUserService = async (user_id: string) => {
-    const result = await pool.query('DELETE FROM users WHERE role_id = $1', [user_id]);
+    const result = await pool.query('DELETE FROM users WHERE user_id = $1', [user_id]);
     return (result?.rowCount ?? 0) > 0;
 }
 

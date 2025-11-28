@@ -7,10 +7,12 @@ import errorHandling from "./Middlewares/errorHnadler.js";
 // routes
 import roleRoutes from "./Routes/RoleRoute.js";
 import userRoutes from "./Routes/UserRoutes.js";
+import userRoleRoutes from "./Routes/UserRoleRoutes.js";
 
 // tables
 import { createUsersTable } from "./Models/User.js";
 import { createRolesTable } from "./Models/Role.js";
+import { createUserRoleTable } from "./Models/UserRole.js";
 
 
 const app = express();
@@ -25,8 +27,10 @@ app.get("/", async (req: Request, res: Response)=>{
 });
 
 // ROUTES
+app.use(express.json());
 app.use("/api", roleRoutes);
 app.use("/api", userRoutes);
+app.use('/api', userRoleRoutes);
 
 // ERROR HANDLING MIDDLEWARE
 app.use(errorHandling);
@@ -34,7 +38,9 @@ app.use(errorHandling);
 // create tables if not exists before starting server
 createRolesTable();
 createUsersTable();
+createUserRoleTable();
 
+// start server
 app.listen(PORT, ()=>{
     console.log("Server running on http://localhost:"+PORT);
 });
