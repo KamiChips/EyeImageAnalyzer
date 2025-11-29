@@ -4,4 +4,5 @@ export const env = {
     DB_PASSWORD: process.env.DB_PASSWORD!,
     DB_NAME: process.env.DB_NAME!,
     DB_PORT: parseInt(process.env.DB_PORT || '5432', 10),
+    JWT_SECRET: process.env.JWT_SECRET!,
 };
