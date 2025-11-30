@@ -1,4 +1,4 @@
-import { IconButton } from "@mui/material";
+import {IconButton } from "@mui/material";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import { DrawerHeader } from "./sidebarStyles";
 import largeDeepOptics from "../../assets/largeDeepOptics.png";

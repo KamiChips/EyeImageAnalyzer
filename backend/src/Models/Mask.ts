@@ -1,4 +1,4 @@
-import pool from "../Config/db.js";
+/*import pool from "../Config/db.js";
 import { randomUUID } from "crypto";
 
 export interface Mask {
@@ -66,4 +66,4 @@ export default {
     getAllMasksByImageIdService,
     deleteMaskService,
     updateMaskService,
-};
+};*/

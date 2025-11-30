@@ -4,7 +4,7 @@ import ReusableTable from "./ReusableTable";
 import { approveRequest, denyRequest, getPendingUsers } from "../../services/admin/pendinUsers";
 
 interface PendingUser {
-  request_id: string;
+  user_id: string;
   name: string;
   lastname: string;
   email: string;
@@ -34,25 +34,25 @@ export default function PendingUsersPage() {
   };
 
   const columns = [
-    { id: "name", label: "Nombre", minWidth: 120 },
-    { id: "lastname", label: "Apellido", minWidth: 120 },
+    { id: "name", label: "Name", minWidth: 120 },
+    { id: "lastname", label: "Last Name", minWidth: 120 },
     { id: "email", label: "Email", minWidth: 150 },
-    { id: "role_name", label: "Rol solicitado", minWidth: 150 },
+    { id: "role_name", label: "Requested role", minWidth: 150 },
   ] as const;
 
   return (
     <ReusableTable
-      title="Usuarios Pendientes de Aprobación"
+      title="Pending Users"
       columns={columns}
       rows={rows ?? []}
       searchableField="name"
       actionColumn={(row) => (
         <Stack direction="row" spacing={1}>
-          <Button color="success" variant="contained" onClick={() => handleApprove(row.request_id)}>
-            Aceptar
+          <Button color="success" variant="contained" onClick={() => handleApprove(row.user_id)}>
+            Approve
           </Button>
-          <Button color="error" variant="outlined" onClick={() => handleDeny(row.request_id)}>
-            Denegar
+          <Button color="error" variant="outlined" onClick={() => handleDeny(row.user_id)}>
+            Deny
           </Button>
         </Stack>
       )}

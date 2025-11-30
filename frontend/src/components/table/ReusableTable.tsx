@@ -1,4 +1,4 @@
-import { Box, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, TextField, Typography } from "@mui/material";
+import { Box, Divider, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, TextField, Typography } from "@mui/material";
 import { useMemo, useState, type JSX } from "react";
 
 export interface Column<T> {
@@ -36,14 +36,15 @@ export default function ReusableTable<T extends Record<string,any>>({
 
     return(
         <Paper sx={{width: '100%', overflow: "hidden", p:5, boxShadow: 3, borderRadius:'16px'}}>
-            <Typography variant="h6" fontWeight="bold" mb={2} >
+            <Typography variant="h6" fontWeight="regular" mb={2} >
                 {title}
             </Typography>
+            <Divider />
             {searchableField && (
-                <Box mb={2}>
+                <Box mt={2} mb={2}>
                     <TextField
                     fullWidth
-                    label={`Buscar por ${String(searchableField)}`}
+                    label={`Search by ${String(searchableField)}`}
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     sx={{
@@ -65,7 +66,7 @@ export default function ReusableTable<T extends Record<string,any>>({
                                     {col.label}
                                 </TableCell>
                             ))}
-                            {actionColumn && <TableCell align="center">Acciones</TableCell>}
+                            {actionColumn && <TableCell align="center">Actions</TableCell>}
                         </TableRow>
                     </TableHead>
 

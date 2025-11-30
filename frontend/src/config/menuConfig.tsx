@@ -10,10 +10,10 @@ export interface MenuItem{
 export const menuConfig: Record<string, MenuItem[]> = {
     ADMIN: [
         { label: "Dashboard", path:"/dashboard", icon:<Dashboard />},
-        {label: "Expedientes", path:"/expedientes", icon:<LibraryBooks />},
+        {label: "Expedientes", path:"/records", icon:<LibraryBooks />},
         { label: "Carga de Imágenes", path:"/cargaDeImagen", icon:<Image />},
         { label: "Segmentación", path:"/segmentacion", icon: <PhotoSizeSelectLarge />},
-        { label: "Accesos de cuentas", path:"/accesos", icon: <SupervisorAccount />},
+        { label: "Accesos de cuentas", path:"/access", icon: <SupervisorAccount />},
     ],
     CLINICO: [
         { label:"Dashboard" , path:"/dashboard", icon: <Dashboard />},

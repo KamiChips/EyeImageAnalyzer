@@ -9,21 +9,32 @@ export const SidebarFooter = ({
   onLogout: () => void;
 }) => {
   return (
-    <Box sx={{ p: 2, mb: 1 }}>
-      <Button
-        onClick={onLogout}
-        fullWidth={open}
-        variant="contained"
-        color="error"
-        sx={{
-          display: "flex",
-          justifyContent: open ? "flex-start" : "center",
-          gap: open ? 1 : 0,
-        }}
-      >
-        <LogoutIcon />
-        {open && "Logout"}
-      </Button>
-    </Box>
+    <Box
+  sx={{
+    p: 2,
+    mb: 1,
+    display: "flex",
+    justifyContent: open ? "flex-start" : "center",
+  }}
+>
+  <Button
+    onClick={onLogout}
+    fullWidth={open}
+    variant="contained"
+    sx={{
+      boxShadow: 0,
+      display: "flex",
+      justifyContent: open ? "flex-start" : "center",
+      gap: open ? 1 : 0,
+      bgcolor: "#ffffff",
+      color: "red",
+      minWidth: open ? "auto" : 48,   // evita que se estire innecesariamente
+    }}
+  >
+    <LogoutIcon sx={{ color: "red" }} />
+    {open && "LogOut"}
+  </Button>
+</Box>
+
   );
 };

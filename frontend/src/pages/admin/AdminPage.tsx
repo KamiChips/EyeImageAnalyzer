@@ -4,7 +4,7 @@ import { MainLayout } from "../../layouts/MainLayout";
 
 export default function AdminPage(){
     return(
-        <MainLayout>
+        <MainLayout title="Super Admin">
             <AdminTable />
         </MainLayout>
     );

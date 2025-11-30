@@ -1,4 +1,4 @@
-import {CssBaseline, Toolbar, IconButton, Typography } from "@mui/material";
+import {CssBaseline, Toolbar, IconButton, Typography, Divider } from "@mui/material";
 import { AppBar, Drawer } from "./sidebarStyles";
 import { SidebarHeader } from "./SidebarHeader";
 import { SidebarMenu } from "./SidebarMenu";
@@ -26,7 +26,7 @@ export const Sidebar = () => {
           <IconButton
             color="inherit"
             onClick={() => setOpen(true)}
-            sx={{ mr: 1, display: open ? "none" : "flex" }}
+            sx={{ml:-2.5, mr: 1, display: open ? "none" : "flex" }}
           >
             <img src={logoDeepOptics} alt="DeepOpticsLogo" style={{ width: 40, height: 40 }} />
           </IconButton>
@@ -35,8 +35,9 @@ export const Sidebar = () => {
         </Toolbar>
       </AppBar>
 
-      <Drawer variant="permanent" open={open} sx={{bgcolor:'#000000'}}>
+      <Drawer variant="permanent" open={open}>
         <SidebarHeader open={open} onClose={() => setOpen(false)} />
+          <Divider />
 
         <SidebarMenu open={open} items={items} />
 

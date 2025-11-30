@@ -3,16 +3,14 @@ import axios from "axios";
 const API_URL = import.meta.env.BASE_API_URL;
 
 export const getPendingUsers = async () => {
-  const res = await axios.get(`${API_URL}/pending-users`);
-  return res.data;
+  const { data } = await axios.get(`${API_URL}/users-unactive`); // usuarios con active = FALSE
+  return data.data;
 };
 
 export const approveRequest = async (id: string) => {
-  const res = await axios.post(`${API_URL}/pending-users/${id}/approve`);
-  return res.data;
+  await axios.put(`${API_URL}/user/activate/${id}`);
 };
 
 export const denyRequest = async (id: string) => {
-  const res = await axios.post(`${API_URL}/pending-users/${id}/deny`);
-  return res.data;
+  await axios.put(`${API_URL}/user/deactivate/${id}`);
 };
