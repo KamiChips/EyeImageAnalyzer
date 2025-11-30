@@ -11,6 +11,7 @@ import userRoleRoutes from "./Routes/UserRoleRoutes.js";
 import PatientKeyRoutes from "./Routes/PatientKeyRoutes.js";
 import ImageRoutes from "./Routes/ImageRoutes.js"
 import MaskRoutes from "./Routes/MaskRoutes.js";
+import PublicRoutes from "./Routes/PublicRoutes.js";
 
 // tables
 import { createUsersTable } from "./Models/User.js";
@@ -34,6 +35,9 @@ app.get("/", async (req: Request, res: Response)=>{
 // ROUTES
 const api = "/api";
 app.use(express.json());
+
+app.use(api, PublicRoutes);
+
 app.use(api, roleRoutes);
 app.use(api, userRoutes);
 app.use(api, userRoleRoutes);
