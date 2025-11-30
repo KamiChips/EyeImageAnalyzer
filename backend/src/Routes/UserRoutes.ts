@@ -5,8 +5,6 @@ import { protect } from '../Middlewares/authMiddleware.js';
 const router = express.Router();
 
 router.get('/users', protect, getAllUsers);
-router.post('/signup', signup);
-router.post('/login', login);
 router.get('/user/:id', protect, getUserById);
 router.delete('/user/:id', protect, deleteUser);
 router.put('/user/:id', protect, updateUser);
