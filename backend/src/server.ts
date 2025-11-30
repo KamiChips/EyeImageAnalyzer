@@ -2,6 +2,8 @@ import express, {type Request, type Response} from "express";
 import * as dotenv from 'dotenv';
 import pool from "./Config/db.js";
 
+import cors from 'cors';
+
 import errorHandling from "./Middlewares/errorHnadler.js";
 
 // routes
@@ -33,6 +35,7 @@ app.get("/", async (req: Request, res: Response)=>{
 });
 
 // ROUTES
+app.use(cors());
 const api = "/api";
 app.use(express.json());
 
