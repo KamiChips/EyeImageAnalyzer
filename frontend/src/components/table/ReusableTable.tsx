@@ -1,4 +1,4 @@
-import { Box, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, TextField, Typography } from "@mui/material";
+import { Box, Divider, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, TextField, Typography } from "@mui/material";
 import { useMemo, useState, type JSX } from "react";
 
 export interface Column<T> {
@@ -25,6 +25,8 @@ export default function ReusableTable<T extends Record<string,any>>({
     const [search, setSearch] = useState("");
     
     const filteredRows = useMemo(() => {
+        if(!Array.isArray(rows)) return[];
+
         if(!searchableField || search.trim() === "") return rows;
 
         return rows.filter((r) =>
@@ -33,17 +35,21 @@ export default function ReusableTable<T extends Record<string,any>>({
     }, [rows, search, searchableField]);
 
     return(
-        <Paper sx={{width: '100%', overflow: "hidden", p:2}}>
-            <Typography variant="h5" fontWeight="bold" mb={2} >
+        <Paper sx={{width: '100%', overflow: "hidden", p:5, boxShadow: 3, borderRadius:'16px'}}>
+            <Typography variant="h6" fontWeight="regular" mb={2} >
                 {title}
             </Typography>
+            <Divider />
             {searchableField && (
-                <Box mb={2}>
+                <Box mt={2} mb={2}>
                     <TextField
                     fullWidth
-                    label={`Buscar por ${String(searchableField)}`}
+                    label={`Search by ${String(searchableField)}`}
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
+                    sx={{
+                        width:'30%'
+                    }}
                     />
                 </Box>
             )}
@@ -60,12 +66,12 @@ export default function ReusableTable<T extends Record<string,any>>({
                                     {col.label}
                                 </TableCell>
                             ))}
-                            {actionColumn && <TableCell align="center">Acciones</TableCell>}
+                            {actionColumn && <TableCell align="center">Actions</TableCell>}
                         </TableRow>
                     </TableHead>
 
                     <TableBody>
-                        {filteredRows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                        {(filteredRows ?? []).slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                         .map((row, idx) => (
                             <TableRow hover key={idx}>
                                 {columns.map((col)=>{
@@ -90,7 +96,7 @@ export default function ReusableTable<T extends Record<string,any>>({
             <TablePagination
             component="div"
             rowsPerPageOptions={[10, 25, 50]}
-            count={filteredRows.length}
+            count={(filteredRows ?? []).length}
             rowsPerPage={rowsPerPage}
             page={page}
             onPageChange={(_, newPage) => setPage(newPage)}

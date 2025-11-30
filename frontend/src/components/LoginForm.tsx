@@ -3,7 +3,8 @@ import SnackbarMsg from "./SnackbarMsg";
 import InputTextField from "./InputText";
 import PasswordField from "./PasswordField";
 import ButtonCustom from "./Button";
-import { loginRequest } from "../services/authService";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../hooks/useAuth";
 
 export default function LoginForm(){
     const[email, setEmail] = useState("");
@@ -14,21 +15,16 @@ export default function LoginForm(){
         severity: "error" as "success" | "error" | "warning" | "info",
     });
 
+    const navigate = useNavigate();
+    const{ loginUser, loading, errorMsg } = useAuth();
+
 
     const handleSubmit = async (e : React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        const ok = await loginUser(email, password);
         setSnackbar({...snackbar, open: false});
 
-
-        try{
-            const res = await loginRequest(email, password);
-            const { token, user} = res.data;
-
-            localStorage.setItem("token", token);
-            localStorage.setItem("user", JSON.stringify(user));
-            localStorage.setItem("role", user.role);
-
-
+        if(ok) {
             setSnackbar({
                 open: true,
                 message: "Inicio de sesión exitoso",
@@ -36,16 +32,16 @@ export default function LoginForm(){
             });
 
             setTimeout(() => {
-                if(user.role=== "ADMIN") window.location.href= "/admin/dashboard";
-                else if(user.role === "CLINICO") window.location.href = "/clinico/home";
-                else if(user.role === "INVESTIGADOR") window.location.href = "/investigacion/home";
-                else window.location.href = "/";
-            },1000);
-
-        }catch{
+                const role = localStorage.getItem("role");
+                if(role === "ADMIN") navigate("/admin/dashboard");
+                else if(role === "CLINICO") navigate("/clinico/home");
+                else if(role === "INVESTIGADOR") navigate("/investigacion/home");
+                else navigate("/");
+            })
+        }else{
             setSnackbar({
                 open: true,
-                message: "Credenciales incorrectas",
+                message: errorMsg || "Credenciales incorrectas",
                 severity: "error",
             });
         }
@@ -66,9 +62,10 @@ export default function LoginForm(){
                 onChange={(e)=> setPassword(e.target.value)}
                 />
                 <ButtonCustom 
-                label="Iniciar Sesión"
+                label={loading ? "Cargando..." : "Iniciar Sesión"}
                 type="submit"
                 className="h-14"
+                disabled={loading}
                 />
                 
             </form>
