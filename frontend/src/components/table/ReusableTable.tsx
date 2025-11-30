@@ -25,6 +25,8 @@ export default function ReusableTable<T extends Record<string,any>>({
     const [search, setSearch] = useState("");
     
     const filteredRows = useMemo(() => {
+        if(!Array.isArray(rows)) return[];
+
         if(!searchableField || search.trim() === "") return rows;
 
         return rows.filter((r) =>
@@ -33,8 +35,8 @@ export default function ReusableTable<T extends Record<string,any>>({
     }, [rows, search, searchableField]);
 
     return(
-        <Paper sx={{width: '100%', overflow: "hidden", p:2}}>
-            <Typography variant="h5" fontWeight="bold" mb={2} >
+        <Paper sx={{width: '100%', overflow: "hidden", p:5, boxShadow: 3, borderRadius:'16px'}}>
+            <Typography variant="h6" fontWeight="bold" mb={2} >
                 {title}
             </Typography>
             {searchableField && (
@@ -44,6 +46,9 @@ export default function ReusableTable<T extends Record<string,any>>({
                     label={`Buscar por ${String(searchableField)}`}
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
+                    sx={{
+                        width:'30%'
+                    }}
                     />
                 </Box>
             )}
@@ -65,7 +70,7 @@ export default function ReusableTable<T extends Record<string,any>>({
                     </TableHead>
 
                     <TableBody>
-                        {filteredRows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                        {(filteredRows ?? []).slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                         .map((row, idx) => (
                             <TableRow hover key={idx}>
                                 {columns.map((col)=>{
@@ -90,7 +95,7 @@ export default function ReusableTable<T extends Record<string,any>>({
             <TablePagination
             component="div"
             rowsPerPageOptions={[10, 25, 50]}
-            count={filteredRows.length}
+            count={(filteredRows ?? []).length}
             rowsPerPage={rowsPerPage}
             page={page}
             onPageChange={(_, newPage) => setPage(newPage)}

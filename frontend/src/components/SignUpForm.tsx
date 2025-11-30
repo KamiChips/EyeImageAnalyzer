@@ -15,7 +15,7 @@ export default function SignUpForm(){
     const[apellido, setApellido] = useState("");
     const[email, setEmail] = useState("");
     const[password, setPassword] = useState("");
-    const[rol, setRol] = useState("");
+    const[role, setRole] = useState("");
 
     const navigate = useNavigate();
     const{signup, loading, errorMsg, successMsg} = useSignup();
@@ -49,7 +49,7 @@ export default function SignUpForm(){
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) =>{
         e.preventDefault();
 
-        await signup({nombre, apellido, email, password, rol});
+        await signup({nombre, apellido, email, password, role});
     }
     
 
@@ -82,8 +82,8 @@ export default function SignUpForm(){
             onChange={(e) => setPassword(e.target.value)}
             />
             <Selector
-            value={rol}
-            onChange={setRol}
+            value={role}
+            onChange={setRole}
             />
             <ButtonCustom
             label={loading? "Registrando..." : "Registrarse"}

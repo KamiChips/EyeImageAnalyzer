@@ -3,7 +3,7 @@ import { AuthContext } from "../context/AuthContext";
 import { loginRequest } from "../services/authService";
 
 export const useAuth = () => {
-  const { login } = useContext(AuthContext)!;
+  const auth = useContext(AuthContext)!;
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
@@ -15,7 +15,7 @@ export const useAuth = () => {
 
     try {
       const res = await loginRequest(email, password);
-      login(res.token, res.user);
+      auth.login(res.token, res.user);
       setSuccessMsg("Inicio de sesión exitoso");
       return true;
     } catch (err: any) {
@@ -26,5 +26,12 @@ export const useAuth = () => {
     }
   };
 
-  return { loginUser, loading, errorMsg, successMsg };
+  return { loginUser, loading, errorMsg, successMsg,
+    user: auth.user,
+    toke: auth.token,
+    role: auth.role,
+    isAuthenticated: auth.isAuthenticated,
+    logout: auth.logout
+
+   };
 };
