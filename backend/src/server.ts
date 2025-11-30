@@ -7,11 +7,18 @@ import errorHandling from "./Middlewares/errorHnadler.js";
 // routes
 import roleRoutes from "./Routes/RoleRoute.js";
 import userRoutes from "./Routes/UserRoutes.js";
+import userRoleRoutes from "./Routes/UserRoleRoutes.js";
+import PatientKeyRoutes from "./Routes/PatientKeyRoutes.js";
+import ImageRoutes from "./Routes/ImageRoutes.js"
+import MaskRoutes from "./Routes/MaskRoutes.js";
 
 // tables
 import { createUsersTable } from "./Models/User.js";
 import { createRolesTable } from "./Models/Role.js";
-
+import { createUserRoleTable } from "./Models/UserRole.js";
+import { createPatientKeyTable } from "./Models/PatientKey.js";
+import { createImagesTable } from "./Models/Image.js";
+import { createMaskTable } from "./Models/Mask.js";
 
 const app = express();
 const PORT = 3000;
@@ -25,8 +32,15 @@ app.get("/", async (req: Request, res: Response)=>{
 });
 
 // ROUTES
-app.use("/api", roleRoutes);
-app.use("/api", userRoutes);
+const api = "/api";
+app.use(express.json());
+app.use(api, roleRoutes);
+app.use(api, userRoutes);
+app.use(api, userRoleRoutes);
+app.use(api, PatientKeyRoutes);
+app.use(api, ImageRoutes);
+app.use(api, MaskRoutes);
+
 
 // ERROR HANDLING MIDDLEWARE
 app.use(errorHandling);
@@ -34,7 +48,12 @@ app.use(errorHandling);
 // create tables if not exists before starting server
 createRolesTable();
 createUsersTable();
+createUserRoleTable();
+createPatientKeyTable();
+createImagesTable();
+createMaskTable();
 
+// start server
 app.listen(PORT, ()=>{
     console.log("Server running on http://localhost:"+PORT);
 });
