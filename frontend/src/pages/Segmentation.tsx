@@ -1,17 +1,11 @@
-import { Box } from '@mui/material';
-import SideBar from '../components/SideBar';
+import { MainLayout } from '../layouts/MainLayout';
 import SegmentationEditor from '../components/SegmentationEditor';
 
 export default function Segmentation() {
     return (
-        <Box sx={{ display: 'flex' }}>
-            {/* Sidebar Fijo */}
-            <SideBar />
-            
-            {/* Área de Contenido */}
-            <Box component="main" sx={{ flexGrow: 1, height: '100vh', overflow: 'hidden', bgcolor: '#f5f5f5' }}>
-                <SegmentationEditor />
-            </Box>
-        </Box>
+        // Usamos MainLayout para que tenga el Sidebar colapsable y el título
+        <MainLayout title="">
+            <SegmentationEditor />
+        </MainLayout>
     );
 }

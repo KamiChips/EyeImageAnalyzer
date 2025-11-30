@@ -5,6 +5,8 @@ import AuthPage from "./pages/AuthPage";
 import AdminPage from "./pages/admin/AdminPage";
 import RecordsPage from "./pages/RecordsPage";
 import Segmentation from "./pages/Segmentation";
+import Dashboard from "./pages/Dashboard";
+import UploadImages from "./pages/UploadImages";
 
 function App() {
 
@@ -16,10 +18,12 @@ function App() {
           <Route path="/" element={<AuthPage />}/>
           <Route path="/access" element={<AdminPage />} />
           <Route path="/records" element={<RecordsPage />}/>
+          <Route path="/dashboard" element={<Dashboard />} /> 
+          <Route path="/upload-images" element={<UploadImages />} />
         </Routes>
       </Router>
     </ThemeProvider>
   )
 }
-
+//borrar dashboard antes de deploy
 export default App
