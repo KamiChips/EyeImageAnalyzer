@@ -1,5 +1,6 @@
-import { Box, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, TextField, Typography } from "@mui/material";
+import { Box, Divider, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, TextField, Typography } from "@mui/material";
 import { useMemo, useState, type JSX } from "react";
+import ButtonCustom from "../Button";
 
 export interface Column<T> {
     id: keyof T;
@@ -15,89 +16,102 @@ interface TableProps<T> {
     rows: T[];
     searchableField?: keyof T;
     actionColumn?: (row: T) => JSX.Element;
+    onAdd?: () => void; // <-- nueva prop para el botón
 }
 
 export default function ReusableTable<T extends Record<string,any>>({
-    title, columns, rows, searchableField, actionColumn
+    title, columns, rows, searchableField, actionColumn, onAdd
 }: TableProps<T>){
-    const[page, setPage] = useState(0);
+    const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(10);
     const [search, setSearch] = useState("");
-    
-    const filteredRows = useMemo(() => {
-        if(!searchableField || search.trim() === "") return rows;
 
+    const filteredRows = useMemo(() => {
+        if(!Array.isArray(rows)) return [];
+        if(!searchableField || search.trim() === "") return rows;
         return rows.filter((r) =>
-        r[searchableField]?.toString()?.toLowerCase().includes(search.toLowerCase())
-    );
+            r[searchableField]?.toString()?.toLowerCase().includes(search.toLowerCase())
+        );
     }, [rows, search, searchableField]);
 
     return(
-        <Paper sx={{width: '100%', overflow: "hidden", p:2}}>
-            <Typography variant="h5" fontWeight="bold" mb={2} >
-                {title}
-            </Typography>
+        <Paper sx={{width: '100%', overflow: "hidden", p:5, boxShadow: 3, borderRadius:'16px'}}>
+            <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+                <Typography variant="h5" fontWeight="bold">
+                    {title}
+                </Typography>
+                {onAdd && (
+                    <Box sx={{width:'150px'}}>
+                        <ButtonCustom 
+                        label={"Add New Record"}
+                        onClick={(onAdd)} />
+                    </Box>
+                )}
+            </Box>
+
+            <Divider />
+
             {searchableField && (
-                <Box mb={2}>
+                <Box mt={2} mb={2}>
                     <TextField
-                    fullWidth
-                    label={`Buscar por ${String(searchableField)}`}
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
+                        fullWidth
+                        label={`Search by ${String(searchableField)}`}
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        sx={{ width:'30%' }}
                     />
                 </Box>
             )}
+
             <TableContainer sx={{maxHeight: 500}}>
                 <Table stickyHeader>
                     <TableHead>
                         <TableRow>
                             {columns.map((col) => (
                                 <TableCell
-                                key={String(col.id)}
-                                style={{minWidth: col.minWidth}}
-                                align={col.align}
+                                    key={String(col.id)}
+                                    style={{minWidth: col.minWidth}}
+                                    align={col.align}
                                 >
                                     {col.label}
                                 </TableCell>
                             ))}
-                            {actionColumn && <TableCell align="center">Acciones</TableCell>}
+                            {actionColumn && <TableCell align="center">Actions</TableCell>}
                         </TableRow>
                     </TableHead>
 
                     <TableBody>
-                        {filteredRows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                        .map((row, idx) => (
-                            <TableRow hover key={idx}>
-                                {columns.map((col)=>{
-                                    const value = row[col.id];
-                                    return(
-                                        <TableCell key={String(col.id)} align={col.align}>
-                                            {col.format ? col.format(value) : value}
-                                        </TableCell>
-                                    );
-                                })}
-                                {actionColumn && (
-                                    <TableCell align="center">{actionColumn(row)}</TableCell>
-                                )}
-
-                            </TableRow>
+                        {(filteredRows ?? []).slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                            .map((row, idx) => (
+                                <TableRow hover key={idx}>
+                                    {columns.map((col) => {
+                                        const value = row[col.id];
+                                        return(
+                                            <TableCell key={String(col.id)} align={col.align}>
+                                                {col.format ? col.format(value) : value}
+                                            </TableCell>
+                                        );
+                                    })}
+                                    {actionColumn && (
+                                        <TableCell align="center">{actionColumn(row)}</TableCell>
+                                    )}
+                                </TableRow>
                         ))}
                     </TableBody>
-
                 </Table>
             </TableContainer>
 
             <TablePagination
-            component="div"
-            rowsPerPageOptions={[10, 25, 50]}
-            count={filteredRows.length}
-            rowsPerPage={rowsPerPage}
-            page={page}
-            onPageChange={(_, newPage) => setPage(newPage)}
-            onRowsPerPageChange={(e) => {
-                setRowsPerPage(+e.target.value);
-                setPage(0);
-            }}
+                component="div"
+                rowsPerPageOptions={[10, 25, 50]}
+                count={(filteredRows ?? []).length}
+                rowsPerPage={rowsPerPage}
+                page={page}
+                onPageChange={(_, newPage) => setPage(newPage)}
+                onRowsPerPageChange={(e) => {
+                    setRowsPerPage(+e.target.value);
+                    setPage(0);
+                }}
             />
         </Paper>
     )
