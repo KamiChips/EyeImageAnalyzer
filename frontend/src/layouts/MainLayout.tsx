@@ -1,35 +1,49 @@
 import { Box, Typography } from "@mui/material";
 import { Sidebar } from "../components/Sidebar/SideBar";
 
-export const MainLayout = ({ children, title }: { children: React.ReactNode; title: string }) => (
+interface MainLayoutProps {
+  children: React.ReactNode;
+  title?: string;
+}
+
+export const MainLayout = ({ children, title }: MainLayoutProps) => (
   <Box sx={{ display: "flex" }}>
+    {/* Sidebar (incluye AppBar) */}
     <Sidebar />
+
     <Box
       component="main"
       sx={{
         flexGrow: 1,
+        p: 3,
         minHeight: "100vh",
         bgcolor: "#eeeeee",
+
         display: "flex",
-        alignItems: "center",
         justifyContent: "center",
-        position: "relative", // importante para que el título absoluto se base en este contenedor
+        alignItems: "flex-start",
+
+        // ⬇️ ESTE EMPUJA EL CONTENIDO HACIA ABAJO PARA QUE NO SE META DETRÁS DE LA APPBAR
+        mt: "64px",
       }}
     >
-      <Typography
-        variant="h6"
-        fontWeight="semi-bold"
+      <Box
         sx={{
-          position: "absolute",
-          top: "17%", 
-          left: "10%",
-          transform: "translateX(-50%)",
+          width: "95%",
+          bgcolor: "#fff",
+          borderRadius: 2,
+          p: 3,
+          boxShadow: 2,
         }}
       >
-        {title}
-      </Typography>
+        {title && (
+          <Typography variant="h5" sx={{ mb: 2, fontWeight: 600 }}>
+            {title}
+          </Typography>
+        )}
 
-      <Box sx={{ width: "100%", maxWidth: "93%" }}>{children}</Box>
+        {children}
+      </Box>
     </Box>
   </Box>
 );

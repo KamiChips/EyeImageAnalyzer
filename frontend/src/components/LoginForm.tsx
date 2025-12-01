@@ -34,8 +34,8 @@ export default function LoginForm(){
             setTimeout(() => {
                 const role = localStorage.getItem("role");
                 if(role === "ADMIN") navigate("/admin/dashboard");
-                else if(role === "CLINICO") navigate("/clinico/home");
-                else if(role === "INVESTIGADOR") navigate("/investigacion/home");
+                else if(role === "CLINICO") navigate("/home");
+                else if(role === "INVESTIGADOR") navigate("/home");
                 else navigate("/");
             })
         }else{

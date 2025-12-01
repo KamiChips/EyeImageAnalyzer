@@ -8,8 +8,6 @@ import { useSignup } from "../hooks/useSignUp";
 import SnackbarMsg from "./SnackbarMsg";
 
 
-
-
 export default function SignUpForm(){
     const[nombre, setNombre] = useState("");
     const[apellido, setApellido] = useState("");

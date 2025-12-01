@@ -13,9 +13,7 @@ export default function InputTextField({label}:CustomInputProps){
     return(
         
             <Box
-                component="form"
-                noValidate
-                autoComplete="off"
+                component="div"
                 className='w-full'
             >
             <TextField

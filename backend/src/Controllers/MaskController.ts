@@ -1,4 +1,4 @@
-/*import { createMaskService, updateMaskService, deleteMaskService, getAllMasksByImageIdService, getMaskByIdService} from "../Models/Mask.js";
+import { createMaskService, updateMaskService, deleteMaskService, getAllMasksByImageIdService, getMaskByIdService} from "../Models/Mask.js";
 import handleResponse from "../Middlewares/responseHandler.js";
 
 export const createMask = async (req:any, res:any, next:any) => {
@@ -54,4 +54,4 @@ export const deleteMask = async (req:any, res:any, next:any) => {
     }catch(err){
         next(err);
     }
-};*/
+};

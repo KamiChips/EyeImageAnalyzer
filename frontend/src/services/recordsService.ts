@@ -1,25 +1,9 @@
 import axios from "axios";
 
-const API_URL = import.meta.env.BASE_API_URL;
+const API = import.meta.env.VITE_API_URL;
 
-export const getAllPatientsKeys = async () => {
-  const { data: keys } = await axios.get(`${API_URL}/patients-keys`);
-
-  const enrichedKeys = await Promise.all(
-    keys.data.map(async (key: any) => {
-      const { data: images } = await axios.get(`${API_URL}/images/key/${key.key_id}`);
-      const image_count = images.data.length;
-      const last_upload = images.data.length
-        ? images.data[0].upload_date 
-        : null;
-
-      return {
-        ...key,
-        image_count,
-        last_upload,
-      };
-    })
-  );
-
-  return enrichedKeys;
-};
+export const getAllPatientKeys = () => axios.get(`${API}/keys`);
+export const getPatientKeyById = (id: string) => axios.get(`${API}/key/${id}`);
+export const createPatientKey = (data: any) => axios.post(`${API}/key`, data);
+export const updatePatientKey = (id: string, data: any) => axios.put(`${API}/key/${id}`, data);
+export const deletePatientKey = (id: string) => axios.delete(`${API}/key/${id}`);
