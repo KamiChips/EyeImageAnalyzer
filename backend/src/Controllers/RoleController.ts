@@ -3,6 +3,11 @@ import handleResponse from "../Middlewares/responseHandler.js";
 
 export const createRole = async (req:any, res:any, next:any) => {
     const role_name = req.body.role_name;
+
+     if (!role_name){
+        return handleResponse(res, 400, "Missing requires fields", role_name);
+    }
+
     try{
         const newRole = await createRoleService(role_name);
         handleResponse(res, 201, "Role created successfully", newRole);
