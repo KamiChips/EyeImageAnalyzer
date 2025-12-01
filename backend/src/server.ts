@@ -5,7 +5,8 @@ import * as dotenv from 'dotenv';
 // Import the PostgreSQL database connection pool.
 import pool from "./Config/db.js";
 
-// Import the centralized error handling middleware.
+import cors from 'cors';
+
 import errorHandling from "./Middlewares/errorHnadler.js";
 
 // --- Route Imports ---
@@ -47,8 +48,10 @@ app.get("/", async (req: Request, res: Response)=>{
     res.send('The database name is: ' + result.rows[0].current_database);
 });
 
-// --- Route Mounting ---
-const api = "/api"; // Define the base path for all API routes.
+// ROUTES
+app.use(cors());
+const api = "/api";
+app.use(express.json());
 
 // Mount public routes (e.g., /api/signup, /api/login) first, as they require no authentication.
 app.use(api, PublicRoutes);

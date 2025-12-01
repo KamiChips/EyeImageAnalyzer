@@ -1,13 +1,19 @@
+import theme from "./theme/theme";
+import { ThemeProvider } from "@emotion/react";
+import { BrowserRouter as Router, Routes, Route} from "react-router-dom";
+import AuthPage from "./pages/AuthPage";
+
 
 function App() {
 
   return (
-    <>
-    <h1 className="text-3xl font-bold underline">
-    Hello world!
-  </h1>
-      
-    </>
+    <ThemeProvider theme={theme}>
+      <Router>
+        <Routes>
+          <Route path="/" element={<AuthPage />}/>
+        </Routes>
+      </Router>
+    </ThemeProvider>
   )
 }
 
