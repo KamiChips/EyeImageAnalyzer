@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Stage, Layer, Image as KonvaImage, Line, Group, Rect, Circle } from "react-konva";
+import { maskService } from "../services/api";
 import {
   Box,
   Button,
@@ -254,16 +255,38 @@ export default function SegmentationEditor() {
     }
   };
 
-  const handleSave = () => {
-    const data = {
-        imageId: projectName,
-        timestamp: new Date().toISOString(),
-        masks: masks.map(m => ({
-            name: m.name, color: m.color, strokes: m.lines.length, rects: m.rectangles.length
-        }))
-    };
-    console.log("GUARDANDO:", data);
-    alert(`Proyecto "${projectName}" guardado en consola`);
+  // --- GUARDAR (CONEXIÓN REAL AL BACKEND) ---
+  const handleSave = async () => {
+    // Validación simple
+    if (masks.length === 0) {
+        alert("No hay nada que guardar.");
+        return;
+    }
+
+    try {
+        // PREPARAR DATOS EXACTOS PARA EL BACKEND (MaskController.ts)
+        const payload = {
+            // NOTA IMPORTANTE: Para que esto funcione en la BD real, 
+            // estos IDs deben existir en tus tablas 'users' e 'images'.
+            // Si usas IDs inventados como "TEMP...", la base de datos dará error 500.
+            image_id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11", // Ejemplo de UUID válido
+            user_id: "b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",  // Ejemplo de UUID válido
+            
+            // Convertimos el objeto de dibujo a texto
+            segmented_part: JSON.stringify(masks) 
+        };
+
+        console.log("Enviando datos al backend...", payload);
+        
+        // Llamada al servicio
+        await maskService.save(payload);
+
+        alert("¡Segmentación guardada exitosamente en la Base de Datos!");
+
+    } catch (error) {
+        console.error("Error al guardar:", error);
+        alert("Error al guardar. Revisa la consola y asegúrate de que los IDs de usuario/imagen sean válidos en tu BD.");
+    }
   };
 
   // --- 8. RENDERIZADO ---

@@ -6,6 +6,8 @@ import AdminPage from "./pages/admin/AdminPage";
 import RecordsPage from "./pages/RecordsPage";
 import Segmentation from "./pages/Segmentation";
 import PatientLibrary from "./pages/PatientLibrary";
+import Dashboard from "./pages/Dashboard";
+import UploadImages from "./pages/UploadImages";
 
 function App() {
 
@@ -18,6 +20,8 @@ function App() {
           <Route path="/access" element={<AdminPage />} />
           <Route path="/records" element={<RecordsPage />}/>
           <Route path="/library" element={<PatientLibrary />} />
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="upload" element={<UploadImages />} />
         </Routes>
       </Router>
     </ThemeProvider>

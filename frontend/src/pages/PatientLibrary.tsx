@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Stack, IconButton, Tooltip, Typography, Box, Grid, Paper, TextField } from "@mui/material";
 import { Visibility, Edit, ContentCut } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
@@ -9,6 +9,9 @@ import ModalCustom from "../components/ModalCustom";
 // Usamos 'type' para evitar errores de compilación
 import ReusableTable, { type Column } from "../components/table/ReusableTable"; 
 
+// 1. IMPORTAMOS EL SERVICIO DE CONEXIÓN
+import { patientService } from "../services/api";
+
 interface PatientRow {
   key_id: string;
   secure_key: string;
@@ -16,20 +19,47 @@ interface PatientRow {
   mask_count: number;
 }
 
-const ROWS: PatientRow[] = [
-  { key_id: "K-1024", secure_key: "sk_live_51MxNq89...", images_count: 5, mask_count: 2 },
-  { key_id: "K-2048", secure_key: "sk_live_99JxKp21...", images_count: 12, mask_count: 0 },
-  { key_id: "K-3096", secure_key: "sk_live_22XxLm44...", images_count: 8, mask_count: 5 },
-];
-
 export default function PatientLibrary() {
   const navigate = useNavigate();
+
+  // 2. ESTADO PARA LOS DATOS REALES (Empieza vacío)
+  const [rows, setRows] = useState<PatientRow[]>([]);
+  const [loading, setLoading] = useState(true);
 
   // Estados del Modal
   const [openModal, setOpenModal] = useState(false);
   const [modalMode, setModalMode] = useState<"view" | "edit">("view");
   const [selectedRow, setSelectedRow] = useState<PatientRow | null>(null);
   const [diagnosisText, setDiagnosisText] = useState("");
+
+  // --- 3. CONEXIÓN CON EL BACKEND (GET /keys) ---
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const loadData = async () => {
+    try {
+      setLoading(true);
+      // Llamamos al endpoint real
+      const data = await patientService.getAll();
+      
+      // Convertimos los datos del Backend al formato de nuestra Tabla
+      // (Backend usa 'image_count', nosotros 'images_count')
+      const formattedData = data.map((item: any) => ({
+        key_id: item.key_id,       
+        secure_key: item.secure_key,
+        images_count: item.image_count || 0, 
+        mask_count: 0, // El backend aún no manda esto, lo dejamos en 0
+      }));
+
+      setRows(formattedData);
+    } catch (error) {
+      console.error("Error conectando al backend:", error);
+      // Opcional: Mostrar alerta si falla
+    } finally {
+      setLoading(false);
+    }
+  };
 
   // --- COLUMNAS ---
   const columns: readonly Column<PatientRow>[] = [
@@ -44,14 +74,15 @@ export default function PatientLibrary() {
   const handleView = (row: PatientRow) => {
     setSelectedRow(row);
     setModalMode("view");
-    setDiagnosisText("Diagnóstico preliminar: Paciente presenta leve inflamación..."); 
+    // Aquí podrías hacer otra petición (patientService.getOne) para traer notas reales
+    setDiagnosisText("Diagnóstico cargado del sistema (Simulado)..."); 
     setOpenModal(true);
   };
 
   const handleEdit = (row: PatientRow) => {
     setSelectedRow(row);
     setModalMode("edit");
-    setDiagnosisText("Diagnóstico preliminar: Paciente presenta leve inflamación...");
+    setDiagnosisText("Diagnóstico cargado del sistema (Simulado)...");
     setOpenModal(true);
   };
 
@@ -66,6 +97,7 @@ export default function PatientLibrary() {
   };
 
   const handleSave = () => {
+    // Aquí conectarías con patientService.update()
     alert(`Cambios guardados para ${selectedRow?.key_id}`);
     setOpenModal(false);
   };
@@ -74,9 +106,9 @@ export default function PatientLibrary() {
     <MainLayout title="Biblioteca de Pacientes">
       
       <ReusableTable
-        title="Listado de Expedientes"
+        title={loading ? "Cargando expedientes..." : "Listado de Expedientes"}
         columns={columns}
-        rows={ROWS}
+        rows={rows} // 4. USAMOS LA VARIABLE DE ESTADO 'rows'
         searchableField="key_id"
         // INYECCIÓN DE BOTONES
         actionColumn={(row) => (
@@ -88,12 +120,11 @@ export default function PatientLibrary() {
               </IconButton>
             </Tooltip>
 
-            {/* CORRECCIÓN DE CONTRASTE: Usamos un gris oscuro (#444) o verde/negro */}
             <Tooltip title="Recortar (Clínico)">
               <IconButton 
                 size="small" 
                 onClick={() => handleCrop(row)}
-                sx={{ color: '#444', '&:hover': { color: 'black' } }} // <--- AQUÍ ESTÁ EL ARREGLO
+                sx={{ color: '#444', '&:hover': { color: 'black' } }}
               >
                 <ContentCut fontSize="small" />
               </IconButton>
@@ -123,7 +154,6 @@ export default function PatientLibrary() {
             <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 1 }}>Imágenes y Máscaras:</Typography>
             <Grid container spacing={2}>
               {[1, 2, 3].map((i) => (
-                // Ajuste para Grid v2 si es necesario (size={{ xs: 4 }})
                 <Grid size={{ xs: 6 }} key={i}>
                   <Paper sx={{ height: 100, bgcolor: "#eee", display: "flex", alignItems: "center", justifyContent: "center", color: "gray" }}>
                     IMG_{i}
