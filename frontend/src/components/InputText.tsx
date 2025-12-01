@@ -9,7 +9,7 @@ interface CustomInputProps{
 }
 
 
-export default function InputTextField({label}:CustomInputProps){
+export default function InputTextField({label, value ,type = "text", onChange}:CustomInputProps){
     return(
         
             <Box
@@ -19,9 +19,12 @@ export default function InputTextField({label}:CustomInputProps){
             <TextField
                 required
                 label={label}
+                type={type}
                 variant="outlined"
                 color="primary"
                 fullWidth
+                value={value}
+                onChange={onChange}
             />
         </Box>
     );

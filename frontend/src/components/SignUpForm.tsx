@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import InputTextField from "./InputText";
 import PasswordField from "./PasswordField";
 import ButtonCustom from "./Button";
-import Selector from "./Selector";
 import { useNavigate } from "react-router-dom";
 import { useSignup } from "../hooks/useSignUp";
 import SnackbarMsg from "./SnackbarMsg";
@@ -13,7 +12,6 @@ export default function SignUpForm(){
     const[apellido, setApellido] = useState("");
     const[email, setEmail] = useState("");
     const[password, setPassword] = useState("");
-    const[role, setRole] = useState("");
 
     const navigate = useNavigate();
     const{signup, loading, errorMsg, successMsg} = useSignup();
@@ -43,11 +41,19 @@ export default function SignUpForm(){
         }, [errorMsg, successMsg, navigate]);
 
 
-
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) =>{
         e.preventDefault();
 
-        await signup({nombre, apellido, email, password, role});
+        if(!nombre.trim() || !apellido.trim() || !email.trim() || !password.trim()){
+            setSnackbar({
+                open: true,
+                message: "All fields required",
+                severity: "warning",
+            });
+            return;
+        }
+
+        await signup({ nombre, apellido, email, password });
     }
     
 
@@ -77,11 +83,7 @@ export default function SignUpForm(){
             required
             label="Contraseña"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            />
-            <Selector
-            value={role}
-            onChange={setRole}
+            onChange={(e : React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
             />
             <ButtonCustom
             label={loading? "Registrando..." : "Registrarse"}

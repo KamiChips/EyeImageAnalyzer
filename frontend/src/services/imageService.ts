@@ -1,12 +1,9 @@
-import axios from "axios";
+import http from "./http";
 
-const API = import.meta.env.VITE_API_URL;
-
-export const getAllImages = () => axios.get(`${API}/images`);
-export const getImageById = (id: string) => axios.get(`${API}/image/${id}`);
-export const getImagesByUserId = (userId: string) => axios.get(`${API}/images/user/${userId}`);
-export const getImagesByKeyId = (keyId: string) => axios.get(`${API}/images/key/${keyId}`);
-
-export const createImage = (data: any) => axios.post(`${API}/image`, data);
-export const updateImage = (id: string, data: any) => axios.put(`${API}/image/${id}`, data);
-export const deleteImage = (id: string) => axios.delete(`${API}/image/${id}`);
+export const getAllImages = () => http.get(`/images`);
+export const getImageById = (id: string) => http.get(`/image/${id}`);
+export const getImagesByUserId = (userId: string) => http.get(`/images/user/${userId}`);
+export const getImagesByKeyId = (keyId: string) => http.get(`/images/key/${keyId}`);
+export const createImage = (data: any) => http.post(`/image`, data);
+export const updateImage = (id: string, data: any) => http.put(`/image/${id}`, data);
+export const deleteImage = (id: string) => http.delete(`/image/${id}`);

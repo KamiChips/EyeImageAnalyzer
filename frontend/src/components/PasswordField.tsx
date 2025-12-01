@@ -5,10 +5,14 @@ import React from "react";
 
 interface CustomPasswordProps extends OutlinedInputProps{
     label : string;
+    value: string;
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    required?: boolean;
+    sx?: any;
 }
 
 
-const PasswordField : React.FC<CustomPasswordProps> = ({label, sx, ...props}) => {
+const PasswordField : React.FC<CustomPasswordProps> = ({label, sx, value, onChange ,...props}) => {
 
     const[ showPassword, setShowPassword] = React.useState(false);
 
@@ -22,6 +26,7 @@ const PasswordField : React.FC<CustomPasswordProps> = ({label, sx, ...props}) =>
         event.preventDefault();
     };
 
+
     return(
 
         <FormControl variant='outlined' fullWidth required>
@@ -29,6 +34,8 @@ const PasswordField : React.FC<CustomPasswordProps> = ({label, sx, ...props}) =>
             <OutlinedInput 
             id="outlined-adornment-password"
             type = {showPassword ? 'text' : 'password'}
+            value={value}
+            onChange={onChange}
             endAdornment = {
                 <InputAdornment position="end">
                     <IconButton aria-label={

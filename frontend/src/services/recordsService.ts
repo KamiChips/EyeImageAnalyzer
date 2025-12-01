@@ -1,9 +1,7 @@
-import axios from "axios";
+import http from "./http";
 
-const API = import.meta.env.VITE_API_URL;
-
-export const getAllPatientKeys = () => axios.get(`${API}/keys`);
-export const getPatientKeyById = (id: string) => axios.get(`${API}/key/${id}`);
-export const createPatientKey = (data: any) => axios.post(`${API}/key`, data);
-export const updatePatientKey = (id: string, data: any) => axios.put(`${API}/key/${id}`, data);
-export const deletePatientKey = (id: string) => axios.delete(`${API}/key/${id}`);
+export const getAllPatientKeys = () => http.get(`/keys`);
+export const getPatientKeyById = (id: string) => http.get(`/key/${id}`);
+export const createPatientKey = (data: any) => http.post(`/key`, data);
+export const updatePatientKey = (id: string, data: any) => http.put(`/key/${id}`, data);
+export const deletePatientKey = (id: string) => http.delete(`/key/${id}`);
