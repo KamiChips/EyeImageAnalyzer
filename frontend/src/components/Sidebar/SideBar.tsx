@@ -11,9 +11,10 @@ import logoDeepOptics from "../../assets/logoDeepOptics.png";
 
 export const Sidebar = () => {
   const [open, setOpen] = useState(false);
-  const { role, logout } = useAuth();
+  const { roles, logout } = useAuth(); // ← Cambiar de 'role' a 'roles'
 
-  const items = role ? menuConfig[role] || [] : [];
+  const userRole = roles && roles.length > 0 ? roles[0] : null;
+  const items = userRole ? menuConfig[userRole] || [] : [];
   
   const location = useLocation();
   const currentTitle = items.find(item => item.path === location.pathname);
