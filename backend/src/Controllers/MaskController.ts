@@ -5,6 +5,11 @@ export const createMask = async (req:any, res:any, next:any) => {
     const segmented_part = req.body.segmented_part;
     const user_id = req.body.user_id;
     const image_id = req.body.image_id;
+
+    if (!segmented_part){
+        return handleResponse(res, 400, "Missing requires fields", segmented_part);
+    }
+
     try{
         const newMask = await createMaskService(segmented_part, user_id, image_id);
         handleResponse(res, 201, "Mask created successfully", newMask);
@@ -36,6 +41,11 @@ export const getMaskById = async (req:any, res:any, next:any) => {
 
 export const updateMask = async (req:any, res:any, next:any) => {
     const segmented_part = req.body.segmented_part;
+
+    if (!segmented_part){
+        return handleResponse(res, 400, "Missing requires fields", segmented_part);
+    }
+    
     try{
         const updatedMask = await updateMaskService(segmented_part, req.params.id);
         if (!updatedMask) return handleResponse(res, 404, "Mask not Found");

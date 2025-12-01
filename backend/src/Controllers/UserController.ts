@@ -10,7 +10,12 @@ export const signup = async (req:any, res:any, next:any) => {
     const name = req.body.name;
     const lastname = req.body.lastname;
     const email = req.body.email;
-    const passwordHash = req.body.passwordHash;
+    const password = req.body.passwordHash;
+
+    if (!name || !lastname || !email || !password){
+        return handleResponse(res, 400, "Missing requires fields", {name, lastname, email, password});
+    }
+
     try{
 
         // Check if user already exists
@@ -20,7 +25,7 @@ export const signup = async (req:any, res:any, next:any) => {
         }
 
         // generate password hash
-        const hashedPassword = await bcrypt.hash(passwordHash, salt);
+        const hashedPassword = await bcrypt.hash(password, salt);
 
         const newUser = await createUserService(name, lastname, email, hashedPassword);
         handleResponse(res, 201, "User created successfully", newUser);
@@ -32,6 +37,10 @@ export const signup = async (req:any, res:any, next:any) => {
 
 export const login = async (req:any, res:any, next:any) => {
     const {email, password} = req.body;
+    
+     if (!email || !password){
+        return handleResponse(res, 400, "Missing requires fields", {email, password});
+    }
 
     try {
 
@@ -83,7 +92,12 @@ export const updateUser = async (req:any, res:any, next:any) => {
     const name = req.body.name;
     const lastname = req.body.lastname;
     const email = req.body.email;
-    const passwordHash = req.body.passwordHash;
+    const password = req.body.passwordHash;
+
+     if (!name || !lastname || !email || !password){
+        return handleResponse(res, 400, "Missing requires fields", {name, lastname, email, password});
+    }
+
     try{
 
         // Check if user already exists
@@ -93,7 +107,7 @@ export const updateUser = async (req:any, res:any, next:any) => {
         }
 
         // generate password hash
-        const hashedPassword = await bcrypt.hash(passwordHash, salt);
+        const hashedPassword = await bcrypt.hash(password, salt);
 
         const updatedUser = await updateUserService(req.params.id, name, lastname, email, hashedPassword);
         if (!updatedUser) return handleResponse(res, 404, "User not Found");

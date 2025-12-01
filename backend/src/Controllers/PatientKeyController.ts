@@ -3,6 +3,11 @@ import handleResponse from "../Middlewares/responseHandler.js";
 
 export const createPatientKey = async (req:any, res:any, next:any) => {
     const secure_key = req.body.secure_key;
+
+    if (!secure_key){
+        return handleResponse(res, 400, "Missing requires fields", secure_key);
+    }
+
     try{
         const newKey = await createPatientKeyService(secure_key);
         handleResponse(res, 201, "Patient key created successfully", newKey);
@@ -33,6 +38,11 @@ export const getPatientKeyById = async (req:any, res:any, next:any) => {
 
 export const updatePatientKey = async (req:any, res:any, next:any) => {
     const secure_key = req.body.secure_key;
+
+    if (!secure_key){
+        return handleResponse(res, 400, "Missing requires fields", secure_key);
+    }
+
     try{
         const updatedKey = await updatePatientKeyService(req.params.id, secure_key);
         if (!updatedKey) return handleResponse(res, 404, "Key not Found");
