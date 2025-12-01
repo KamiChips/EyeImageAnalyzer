@@ -7,7 +7,6 @@ const router = express.Router();
 router.use(protect); // Apply authentication middleware to all routes
 router.use(protectAdmin); // Apply admin protection middleware to all routes
 
-router.post('/assignRole', assignRoleToUser);
 router.get('/user/roles/:id', getUserRoles);
 router.get('/roles/users/:id', getRoleUsers);
 router.delete('/user/roles/:user_id/:role_id', revokeRole);
