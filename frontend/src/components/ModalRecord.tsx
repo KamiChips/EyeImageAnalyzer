@@ -3,6 +3,7 @@ import { Box, Typography, TextField, Modal, Stack } from '@mui/material';
 import { CloudUpload as CloudUploadIcon } from '@mui/icons-material';
 import ButtonCustom from './Button';
 import SelectField from './SelectedField';
+import InputTextField from './InputText';
 import SnackbarMsg from './SnackbarMsg';
 import { createPatientKey } from '../services/recordsService';
 
@@ -90,18 +91,17 @@ export default function UploadImagesModal({ open, onClose }: UploadModalProps) {
         secure_key: secureKey,
       });
 
-      console.log("PatientKey creado:", keyResponse.data);
+      console.log("PatientKey created:", keyResponse.data);
 
       // 2. TODO: Implementar subida de imágenes a S3 cuando esté listo
-      // Por ahora solo creamos el PatientKey
       if (selectedFiles.length > 0) {
-        console.log(`${selectedFiles.length} archivos seleccionados, pero la subida de imágenes aún no está implementada`);
+        console.log(`${selectedFiles.length} file(s) selected, but image upload is not yet implemented`);
         // TODO: Aquí irá la lógica para subir a S3 y crear registros de imagen
       }
 
       setSnackbar({
         open: true,
-        message: "Registro creado exitosamente",
+        message: "Record created successfully",
         severity: "success",
       });
 
@@ -122,7 +122,7 @@ export default function UploadImagesModal({ open, onClose }: UploadModalProps) {
       
       setSnackbar({
         open: true,
-        message: error.response?.data?.message || "Error al crear el registro",
+        message: error.response?.data?.message || "Error creating record",
         severity: "error",
       });
     } finally {
@@ -207,7 +207,7 @@ export default function UploadImagesModal({ open, onClose }: UploadModalProps) {
                 sx={{ mb: 2 }}
               >
                 {isDragging 
-                  ? '¡Suelta los archivos aquí!' 
+                  ? 'Drop the files here!' 
                   : selectedFiles.length > 0
                     ? `${selectedFiles.length} selected file(s)`
                     : 'Drag and drop your files here or click to select'
@@ -233,14 +233,15 @@ export default function UploadImagesModal({ open, onClose }: UploadModalProps) {
 
           {/* Formulario */}
           <Stack spacing={2}>
-            <TextField
+            {/* ✅ Usando InputTextField reutilizable */}
+            <InputTextField
               label="Secure Key"
+              type="text"
               value={secureKey}
               onChange={(e) => setSecureKey(e.target.value)}
-              fullWidth
-              required
             />
 
+            {/* ✅ Usando SelectField reutilizable */}
             <SelectField
               label="Eye"
               value={eye}
@@ -252,8 +253,9 @@ export default function UploadImagesModal({ open, onClose }: UploadModalProps) {
               ]}
             />
 
+            {/* Campo de fecha (TextField nativo de MUI) */}
             <TextField
-              label="Capture date"
+              label="Capture Date"
               type="date"
               fullWidth
               value={date}
@@ -263,6 +265,7 @@ export default function UploadImagesModal({ open, onClose }: UploadModalProps) {
               }}
             />
 
+            {/* Campo de diagnóstico (TextField nativo de MUI con multiline) */}
             <TextField
               label="Diagnosis"
               multiline
@@ -270,17 +273,21 @@ export default function UploadImagesModal({ open, onClose }: UploadModalProps) {
               fullWidth
               value={diagnosis}
               onChange={(e) => setDiagnosis(e.target.value)}
+              placeholder="Enter patient diagnosis (optional)"
             />
 
             {selectedFiles.length > 0 && (
               <Typography variant="caption" color="warning.main">
-                Nota: La funcionalidad de subida de imágenes está en desarrollo. 
-                Solo se creará el registro del paciente.
+                Note: Image upload functionality is under development. 
+                Only the patient record will be created.
               </Typography>
             )}
 
             <Stack direction="row" spacing={2} mt={2} justifyContent="flex-end">
-              <ButtonCustom label="Cancel" onClick={handleCloseModal} />
+              <ButtonCustom 
+                label="Cancel" 
+                onClick={handleCloseModal} 
+              />
               <ButtonCustom
                 label={loading ? "Creating..." : "Create"}
                 onClick={handleUpload}

@@ -1,4 +1,3 @@
-// UserService.ts
 import http from "./http";
 
 export const signup = (data: any) => http.post(`/signup`, data);
