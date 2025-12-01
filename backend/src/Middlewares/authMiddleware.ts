@@ -6,11 +6,13 @@ import type { JwtPayload } from 'jsonwebtoken';
 // Extend the Request object to include the userId for downstream use
 interface AuthRequest extends Request {
     userId?: string;
+    roles?: string[];
 }
 
 interface TokenPayload extends JwtPayload {
     userId: string;
     email: string;
+    roles: string[];
 }
 
 const JWT_SECRET = process.env.JWT_SECRET;
@@ -32,11 +34,12 @@ export const protect = (req: AuthRequest, res: Response, next: NextFunction) => 
         if (!secret) {
             throw new Error('JWT_SECRET is not defined');
         }
-        // 2. Verify the token using the secret
+        // Verify the token using the secret
         const decoded = jwt.verify(token, secret) as unknown as TokenPayload;
         
-        // 3. Attach the userId to the request for use in controllers
+        // Attach user data to the request
         req.userId = decoded.userId; 
+        req.roles = decoded.roles;
 
         next(); // Proceed to the next middleware or controller
 
@@ -44,4 +47,20 @@ export const protect = (req: AuthRequest, res: Response, next: NextFunction) => 
         // Token is invalid (expired, wrong signature, etc.)
         next(err);
     }
+};
+
+// Middleware that checks for the 'Admin' role
+export const protectAdmin = (req: AuthRequest, res: Response, next: NextFunction) => {
+    const userRoles = req.roles; 
+
+    if (!userRoles){
+        return responseHandler(res, 403, 'Forbidden: No roles found for user.');
+    }
+    const isAdmin = userRoles.includes('Admin') || userRoles.includes('Super Admin');
+
+    if (!isAdmin) {
+       return responseHandler(res, 403, 'Forbidden: Insufficient privileges.');
+    }
+
+    next();
 };
