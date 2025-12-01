@@ -2,7 +2,7 @@ import { createUserService, getAllUsersService, getUserByIdService, updateUserSe
 import handleResponse from "../Middlewares/responseHandler.js";
 import * as bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import { get } from "http";
+import { getUserRoleNamesService } from "../Models/UserRole.js";
 
 const salt = await bcrypt.genSalt(10);
 
@@ -45,8 +45,10 @@ export const login = async (req:any, res:any, next:any) => {
             return handleResponse(res, 401, "Invalid credentials");
         }
 
+        const userRoles = await getUserRoleNamesService(user.user_id);
+
         const token = jwt.sign(
-            { userId : user.user_id, email: user.email},
+            { userId : user.user_id, email: user.email, roles: userRoles},
             process.env.JWT_SECRET!,
             { expiresIn: '1d' }
         );
