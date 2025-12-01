@@ -1,6 +1,6 @@
 // Import service functions for CRUD and query operations from the Image model.
 import { 
-    createImageService, 
+    uploadImageService, 
     updateImageService, 
     deleteImageService, 
     getAllImagesService, 
@@ -9,40 +9,56 @@ import {
     getImagesByUserIdService
 } from "../Models/Image.js";
 
+import {upload} from "../Middlewares/multerMiddleWare.js";
+import { uploadImageToS3, deleteImageFromS3 } from '../Services/s3UploadService.js';
+
 // Import the utility function for standardized HTTP response handling.
 import handleResponse from "../Middlewares/responseHandler.js";
 
 /**
  * @async
- * @function createImage
+ * @function uploadImage
  * @description Controller to handle the creation of a new image record.
  * Extracts image details from the request body and calls the corresponding service function.
  * @param {object} req - Express request object (contains body data).
  * @param {object} res - Express response object.
  * @param {function} next - Express next middleware function for error handling.
  */
-export const createImage = async (req:any, res:any, next:any) => {
-    // Destructure properties from the request body for clarity and use in the service call.
-    const taken_date = req.body.taken_date;
-    const taken_eye = req.body.taken_eye;
-    const diagnosis = req.body.diagnosis;
-    const url_s3 = req.body.url_s3; // S3 URL where the image file is stored.
-    const file_format = req.body.file_format;
-    const user_id = req.body.user_id; // Foreign key linking to the user who uploaded the image.
-    const key_id = req.body.key_id; // Foreign key linking to a related key/session entity.
+export const uploadImage = [
 
-    try{
-        // Call the service to persist the new image data in the database.
-        const newImage = await createImageService(taken_date, taken_eye, diagnosis, url_s3, file_format, user_id, key_id);
+    // Multer middleware runs first to process the file
+    upload,
+
+    // Controller logic runs after file is processed
+    async (req:any, res:any, next:any) => {
+
+        // req.file holds the file buffer
+        const file = req.file;
+        if (!file) {
+            return handleResponse(res, 400, "No file uploaded");
+        }
+        // Destructure properties from the request body for clarity and use in the service call.
+        const {taken_date, taken_eye, diagnosis} = req.body;
+        const user_id = req.body.user_id; // Foreign key linking to the user who uploaded the image.
+        const key_id = req.body.key_id; // Foreign key linking to a related key/session entity.
         
-        // Respond with a 201 Created status upon successful creation.
-        handleResponse(res, 201, "Image created successfully", newImage);
 
-    }catch(err){
-        // Pass any errors to the Express error handler middleware.
-        next(err);
+        try{
+            // Upload the file to S3
+            const uploadResult = await uploadImageToS3(file);
+
+            // Call the service to persist the new image data in the database.
+            const newImage = await uploadImageService(taken_date, taken_eye, diagnosis, uploadResult.url_s3, uploadResult.fileFormat, user_id, key_id);
+            
+            // Respond with a 201 Created status upon successful creation.
+            handleResponse(res, 201, "Image uploaded successfully", newImage);
+
+        }catch(err){
+            // Pass any errors to the Express error handler middleware.
+            next(err);
+        }
     }
-};
+];
 
 /**
  * @async
@@ -127,37 +143,62 @@ export const getImageByKeyId = async (req:any, res:any, next:any) => {
     }
 }
 
-/**
- * @async
- * @function updateImage
- * @description Controller to handle the update of an existing image record by its ID.
- * Extracts updated fields from the request body.
- * @param {object} req - Express request object (contains ID in params and update data in body).
- * @param {object} res - Express response object.
- * @param {function} next - Express next middleware function for error handling.
- */
-export const updateImage = async (req:any, res:any, next:any) => {
-    // Destructure properties from the request body for the update operation.
-    const taken_date = req.body.taken_date;
-    const taken_eye = req.body.taken_eye;
-    const diagnosis = req.body.diagnosis;
-    const url_s3 = req.body.url_s3;
-    const file_format = req.body.file_format;
-    const user_id = req.body.user_id;
-    const key_id = req.body.key_id;
-    
-    try{
-        // Call the service to update the image.
-        const updatedImage = await updateImageService(req.params.id, taken_date, taken_eye, diagnosis, url_s3, file_format, user_id, key_id);
+export const updateImage = [
+    // Run Multer to process the file (if one is included in the request)
+    upload, 
+
+    async (req: any, res: any, next: any) => {
+        const imageId = req.params.id;
+        const file = req.file; // New file buffer, if uploaded
+
+        // Destructure all possible metadata fields from the body
+        const { taken_date, taken_eye, diagnosis} = req.body;
         
-        // Check if the update was successful (i.e., if the record was found).
-        if (!updatedImage) return handleResponse(res, 404, "Image not Found"); 
-        
-        handleResponse(res, 200, "Image updated successfully", updatedImage); 
-    }catch(err){
-        next(err);
+        // Variables to hold the new S3 data, initialized
+        let new_url_s3 = ''; 
+        let new_file_format = '';
+
+        try {
+            // Get the current image record to check existence and retrieve old S3 key
+            const currentImage = await getImageByIdService(imageId);
+
+            if (!currentImage) {
+                // If Multer processed a file, it's already in memory. This error stops execution.
+                return handleResponse(res, 404, "Image not Found"); 
+            }
+
+            // Handle File Replacement Logic (if a new file is present)
+            if (file) {
+                // Delete the old file from S3
+                if (currentImage.key) {
+                     await deleteImageFromS3(currentImage.key);
+                }
+
+                // Upload the new file to S3
+                const uploadResult = await uploadImageToS3(file);
+                
+                // C. Update the variables used for the database update
+                new_url_s3 = uploadResult.url_s3;
+                new_file_format = uploadResult.fileFormat || currentImage.file_format; // Ensure file format is set
+            }
+
+            // 4. Call the service to update the metadata and/or S3 references
+            const updatedImage = await updateImageService(
+                imageId, 
+                taken_date || currentImage.taken_date, // Use old data if not provided
+                taken_eye || currentImage.taken_eye,
+                diagnosis || currentImage.diagnosis,
+                new_url_s3 || currentImage.url_s3,
+                new_file_format || currentImage.file_format,
+            );
+            
+            return handleResponse(res, 200, "Image updated successfully", updatedImage); 
+            
+        } catch(err) {
+            next(err);
+        }
     }
-}
+];
 
 /**
  * @async
@@ -168,9 +209,22 @@ export const updateImage = async (req:any, res:any, next:any) => {
  * @param {function} next - Express next middleware function for error handling.
  */
 export const deleteImage = async (req:any, res:any, next:any) => {
+
+    const imageId = req.params.id;
+
     try{
-        // Call the service to delete the image record.
-        const deletedImg = deleteImageService(req.params.id);
+
+        // Get the image record to retrieve the S3 key
+        const imageToDelete = await getImageByIdService(imageId); 
+        if (!imageToDelete) {
+            return handleResponse(res, 404, "Image not Found");
+        }
+
+        // Delete the file from S3 using the stored key
+        await deleteImageFromS3(imageToDelete.key);
+
+        // Call the service to delete the metadata from the database.
+        const deletedImg = deleteImageService(imageId);
         
         // Check if the deletion was successful.
         if (!deletedImg) return handleResponse(res, 404, "Image not found");

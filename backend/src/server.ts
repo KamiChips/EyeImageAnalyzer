@@ -26,7 +26,7 @@ import { createUsersTable } from "./Models/User.js";
 import { createRolesTable } from "./Models/Role.js";
 import { createUserRoleTable } from "./Models/UserRole.js";
 import { createPatientKeyTable } from "./Models/PatientKey.js";
-import { createImagesTable } from "./Models/Image.js";
+import { uploadImagesTable } from "./Models/Image.js";
 import { createMaskTable } from "./Models/Mask.js";
 
 // Initialize the Express application instance.
@@ -71,7 +71,7 @@ createRolesTable();
 createUsersTable();
 createUserRoleTable();
 createPatientKeyTable();
-createImagesTable();
+uploadImagesTable();
 createMaskTable();
 
 // --- Error Handling Middleware ---

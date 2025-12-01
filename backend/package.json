@@ -1,6 +1,7 @@
 {
   "type": "module",
   "dependencies": {
+    "aws-sdk": "^2.1692.0",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
@@ -11,6 +12,7 @@
     "sharp": "^0.34.4"
   },
   "devDependencies": {
+    "@types/aws-sdk": "^0.0.42",
     "@types/bcrypt": "^6.0.0",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
@@ -19,6 +21,7 @@
     "@types/node": "^24.9.1",
     "@types/pg": "^8.15.6",
     "@types/sharp": "^0.31.1",
+    "@types/uuid": "^10.0.0",
     "nodemon": "^3.1.10",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"

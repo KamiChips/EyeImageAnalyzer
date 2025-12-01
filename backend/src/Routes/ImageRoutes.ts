@@ -1,5 +1,5 @@
 import express from 'express';
-import { createImage, updateImage, deleteImage, getAllImages, getImageById, getImageByKeyId, getImageByUserId } from '../Controllers/ImageController.js';
+import { uploadImage, updateImage, deleteImage, getAllImages, getImageById, getImageByKeyId, getImageByUserId } from '../Controllers/ImageController.js';
 import { protect } from '../Middlewares/authMiddleware.js';
 
 const router = express.Router();
@@ -7,7 +7,7 @@ const router = express.Router();
 router.use(protect); // Apply authentication middleware to all routes
 
 router.get('/images', getAllImages);
-router.post('/image', createImage);
+router.post('/upload-image', uploadImage);
 router.get('/image/:id', getImageById);
 router.get('/images/user/:id', getImageByUserId);
 router.get('/images/key/:id', getImageByKeyId);

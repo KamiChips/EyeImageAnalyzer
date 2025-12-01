@@ -14,7 +14,7 @@ export interface Image {
 }
 
 // creates the `images` table if it doesn't exist.
-export async function createImagesTable(): Promise<void> {
+export async function uploadImagesTable(): Promise<void> {
     const sql = `
     CREATE TABLE IF NOT EXISTS images (
         image_id UUID PRIMARY KEY,
@@ -38,7 +38,7 @@ export async function createImagesTable(): Promise<void> {
     await pool.query(sql);
 }
 
-export const createImageService = async (taken_date: any, taken_eye:any, diagnosis: any, url_s3:any, file_format: string, user_id: string, key_id: string) => {
+export const uploadImageService = async (taken_date: any, taken_eye:any, diagnosis: any, url_s3:any, file_format: string, user_id: string, key_id: string) => {
     const id = randomUUID();
     const result = await pool.query(
         `INSERT INTO images (image_id, taken_date, taken_eye, diagnosis, url_s3, file_format, user_id, key_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING * `,
@@ -74,17 +74,17 @@ export const deleteImageService = async (image_id: string) => {
     return (result?.rowCount ?? 0) > 0;
 }
 
-export const updateImageService = async (image_id: string, taken_date: any, taken_eye:any, diagnosis: any, url_s3:any, file_format: string, user_id: string, key_id: string) => {
+export const updateImageService = async (image_id: string, taken_date: any, taken_eye:any, diagnosis: any, url_s3:any, file_format: string) => {
     const result = await pool.query(
-        'UPDATE images SET taken_date = $1, taken_eye = $2, diagnosis = $3, url_s3 = $4, file_format = $5, user_id = $6, key_id = $7 WHERE image_id = $8 RETURNING * ',
-        [taken_date, taken_eye, diagnosis, url_s3, file_format, user_id, key_id, image_id]
+        'UPDATE images SET taken_date = $1, taken_eye = $2, diagnosis = $3, url_s3 = $4, file_format = $5 WHERE image_id = $6 RETURNING * ',
+        [taken_date, taken_eye, diagnosis, url_s3, file_format, image_id]
 );
     return result.rows[0] as Image;
 }
 
 export default {
-    createImagesTable,
-    createImageService,
+    uploadImagesTable,
+    uploadImageService,
     getImageByIdService,
     getImagesByUserIdService,
     getImagesByKeyIdService,
