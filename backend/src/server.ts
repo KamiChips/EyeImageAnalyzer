@@ -17,7 +17,7 @@ import userRoleRoutes from "./Routes/UserRoleRoutes.js";
 import PatientKeyRoutes from "./Routes/PatientKeyRoutes.js";
 import ImageRoutes from "./Routes/ImageRoutes.js"
 import MaskRoutes from "./Routes/MaskRoutes.js";
-// Public routes, include login/signup endpoints that don't require authentication yet.
+// Public routes, include login/signup and assignRole endpoints that don't require authentication yet.
 import PublicRoutes from "./Routes/PublicRoutes.js";
 
 // --- Table Creation Imports ---
