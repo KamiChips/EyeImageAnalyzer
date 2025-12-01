@@ -8,23 +8,23 @@ export interface MenuItem{
 }
 
 export const menuConfig: Record<string, MenuItem[]> = {
-    ADMIN: [
+    Admin: [
         { label: "Dashboard", path:"/dashboard", icon:<Dashboard />},
-        {label: "Expedientes", path:"/records", icon:<LibraryBooks />},
+        {label: "Records", path:"/records", icon:<LibraryBooks />},
         { label: "Carga de Imágenes", path:"/uploadImage", icon:<Image />},
-        { label: "Segmentación", path:"/segmentation", icon: <PhotoSizeSelectLarge />},
-        { label: "Accesos de cuentas", path:"/access", icon: <SupervisorAccount />},
+        { label: "Image Segmentation", path:"/segmentation", icon: <PhotoSizeSelectLarge />},
+        { label: "Accounts access", path:"/admin/dashboard", icon: <SupervisorAccount />},
     ],
-    CLINICO: [
+    Clinico: [
         { label:"Dashboard" , path:"/dashboard", icon: <Dashboard />},
-        { label:"Expedientes" , path:"/records", icon: <LibraryBooks />},
+        { label:"Records" , path:"/records", icon: <LibraryBooks />},
         { label: "Carga de Imágenes" , path:"/uploadImage", icon: <Image />},
-        { label: "Segmentación" , path:"/segmentation", icon: <PhotoSizeSelectLarge />},
+        { label: "Image Segmentation" , path:"/segmentation", icon: <PhotoSizeSelectLarge />},
     ],
-    INVESTIGADOR: [
+    Investigador: [
         {label: "Dashboard", path:"/dashboard", icon: <Dashboard />},
-        {label: "Expedientes", path:"/records", icon: <LibraryBooks />},
+        {label: "Records", path:"/records", icon: <LibraryBooks />},
         {label: "Carga de Imágenes", path:"/imageManagement", icon: <Image />},
-        {label: "Segmentación", path:"/segmentation", icon: <PhotoSizeSelectLarge />},
+        {label: "Image Segmentation", path:"/segmentation", icon: <PhotoSizeSelectLarge />},
     ]
 }

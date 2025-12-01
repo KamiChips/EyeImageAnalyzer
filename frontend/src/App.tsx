@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route} from "react-router-dom";
 import AuthPage from "./pages/AuthPage";
 import AdminPage from "./pages/admin/AdminPage";
 import RecordsPage from "./pages/RecordsPage";
+import Dashboard from "./pages/Dashboard";
 
 function App() {
 
@@ -12,8 +13,9 @@ function App() {
       <Router>
         <Routes>
           <Route path="/" element={<AuthPage />}/>
-          <Route path="/access" element={<AdminPage />} />
+          <Route path="/admin/dashboard" element={<AdminPage />} />
           <Route path="/records" element={<RecordsPage />}/>
+          <Route path="/dashboard" element={<Dashboard />}/>
         </Routes>
       </Router>
     </ThemeProvider>

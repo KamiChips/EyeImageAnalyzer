@@ -8,7 +8,6 @@ interface MainLayoutProps {
 
 export const MainLayout = ({ children, title }: MainLayoutProps) => (
   <Box sx={{ display: "flex" }}>
-    {/* Sidebar (incluye AppBar) */}
     <Sidebar />
 
     <Box
@@ -22,8 +21,6 @@ export const MainLayout = ({ children, title }: MainLayoutProps) => (
         display: "flex",
         justifyContent: "center",
         alignItems: "flex-start",
-
-        // ⬇️ ESTE EMPUJA EL CONTENIDO HACIA ABAJO PARA QUE NO SE META DETRÁS DE LA APPBAR
         mt: "64px",
       }}
     >

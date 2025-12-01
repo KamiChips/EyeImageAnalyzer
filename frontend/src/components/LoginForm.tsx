@@ -54,11 +54,11 @@ export default function LoginForm(){
             // Esperar un momento para que se vea el mensaje de éxito
             setTimeout(() => {
                 // Usar el array de roles del contexto (no localStorage)
-                if (roles.includes("ADMIN")) {
+                if (roles.includes("Admin")) {
                     navigate("/admin/dashboard");
-                } else if (roles.includes("CLINICO")) {
+                } else if (roles.includes("Clinico")) {
                     navigate("/home");
-                } else if (roles.includes("INVESTIGADOR")) {
+                } else if (roles.includes("Investigador")) {
                     navigate("/home");
                 } else {
                     navigate("/");
