@@ -3,6 +3,7 @@ import type { Request, Response, NextFunction } from 'express';
 import responseHandler from './responseHandler.js';
 import jwt from 'jsonwebtoken';
 import type { JwtPayload } from 'jsonwebtoken';
+import { getUserByIdService } from '../Models/User.js';
 
 /**
  * @interface AuthRequest
@@ -101,3 +102,38 @@ export const protectAdmin = (req: AuthRequest, res: Response, next: NextFunction
     // Authorization successful, the user is an admin.
     next();
 };
+
+/**
+ * @function protectActive
+ * @description Middleware to check if the user is active.
+ * @param {AuthRequest} req - The augmented Express request object (must contain req.roles).
+ * @param {Response} res - The Express response object.
+ * @param {NextFunction} next - The next middleware function.
+ */
+export const protectActive = async (req: AuthRequest, res: any, next: any) => {
+
+    // Assume that protect middleware has been run before this, and req.userId is present and valid
+
+    // Get the user id from the request object (commonly set by previous authentication middleware)
+    const userId = (req as any).userId;
+
+    if (!userId) {
+        return responseHandler(res, 401, 'Unauthorized: No user ID found');
+    }
+
+    // Retrieve the user using a service function (should be as fast as possible)
+    const user = await getUserByIdService(userId);
+
+    // Check if the user is found
+    if (!user) {
+        return responseHandler(res, 404, 'Forbidden: User not found');
+    }
+
+    // Check if user's active status is true
+    if (!user.active) {
+        return responseHandler(res, 403, 'Forbidden: User is not active');
+    }
+
+    // If everything is good, proceed to the next middleware
+    next();
+}
