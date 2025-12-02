@@ -47,6 +47,11 @@ export const updatePatientKeyService = async (key_id:string, secure_key: string)
     return result.rows[0] as PatientKey;
 }
 
+export const getPatientKeyBySecureKeyService = async (secure_key: string) => {
+    const result = await pool.query('SELECT * FROM patients_keys WHERE secure_key = $1', [secure_key]);
+    return result.rows[0] ?? null;
+}
+
 export default {
     createPatientKeyTable,
     createPatientKeyService,
@@ -54,4 +59,5 @@ export default {
     getAllPatientsKeysService,
     deletePatientKeyService,
     updatePatientKeyService,
+    getPatientKeyBySecureKeyService,
 };

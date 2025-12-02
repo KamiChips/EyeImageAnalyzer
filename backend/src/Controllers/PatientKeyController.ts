@@ -4,7 +4,8 @@ import {
     updatePatientKeyService, 
     deletePatientKeyService, 
     getAllPatientsKeysService, 
-    getPatientKeyByIdService 
+    getPatientKeyByIdService,
+    getPatientKeyBySecureKeyService
 } from "../Models/PatientKey.js";
 
 // Import the utility function for standardized HTTP response handling.
@@ -139,3 +140,22 @@ export const deletePatientKey = async (req:any, res:any, next:any) => {
         next(err);
     }
 };
+
+export const getPatientKeyBySecureKey = async (req:any, res:any, next:any) => {
+    const secure_key = req.body.key;
+
+    if (!secure_key){
+        return handleResponse(res,400, "Missing required fields");
+    }
+
+    try {
+        
+        const key = await getPatientKeyBySecureKeyService(secure_key);
+        if (!key) return handleResponse(res, 404, "Key not found");
+
+        handleResponse(res,200,"Key retrieved succesfully", key);
+
+        } catch (error) {
+        next(error);
+    }
+}
