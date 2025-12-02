@@ -1,10 +1,11 @@
 import express from 'express';
 import { createMask, updateMask, getAllMasksByImageId, getMaskById, deleteMask } from '../Controllers/MaskController.js';
-import { protect } from '../Middlewares/authMiddleware.js';
+import { protect, protectActive } from '../Middlewares/authMiddleware.js';
 
 const router = express.Router();
 
 router.use(protect); // Apply authentication middleware to all routes
+router.use(protectActive);
 
 router.get('/image/masks/:id', getAllMasksByImageId);
 router.post('/mask', createMask);

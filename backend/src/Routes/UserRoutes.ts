@@ -1,8 +1,10 @@
 import express from 'express';
 import { signup, deleteUser, getAllUsers, getUserById, updateUser, activateUser, deactivateUser, getAllActiveUsers, getAllUnactiveUsers, login } from '../Controllers/UserController.js';
-import { protect, protectAdmin } from '../Middlewares/authMiddleware.js';
+import { protect, protectAdmin, protectActive } from '../Middlewares/authMiddleware.js';
 
 const router = express.Router();
+
+router.use(protectActive);
 
 router.put('/user/:id', protect, updateUser);
 
