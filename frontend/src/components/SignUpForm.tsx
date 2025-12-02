@@ -6,7 +6,6 @@ import { useNavigate } from "react-router-dom";
 import { useSignup } from "../hooks/useSignUp";
 import SnackbarMsg from "./SnackbarMsg";
 
-
 export default function SignUpForm(){
     const[nombre, setNombre] = useState("");
     const[apellido, setApellido] = useState("");
@@ -53,7 +52,7 @@ export default function SignUpForm(){
             return;
         }
 
-        await signup({ nombre, apellido, email, password });
+        await signup({ nombre, apellido, email, password});
     }
     
 
@@ -86,7 +85,7 @@ export default function SignUpForm(){
             onChange={(e : React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
             />
             <ButtonCustom
-            label={loading? "Registrando..." : "Registrarse"}
+            label={loading? "Signing Up..." : "Sign Up"}
             type="submit"
             className="h-14"
             />

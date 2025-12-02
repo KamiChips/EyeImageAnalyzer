@@ -21,8 +21,8 @@ export default function Selector({ value, onChange }: SelectorProps) {
           label="Rol"
           onChange={handleChange}
         >
-          <MenuItem value={"CLINICO"}>Clínico</MenuItem>
-          <MenuItem value={"INVESTIGADOR"}>Investigador</MenuItem>
+          <MenuItem value={"Clínico"}>Clínico</MenuItem>
+          <MenuItem value={"Investigador"}>Investigador</MenuItem>
         </Select>
       </FormControl>
     </Box>

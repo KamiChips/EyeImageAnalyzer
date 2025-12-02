@@ -276,13 +276,6 @@ export default function UploadImagesModal({ open, onClose }: UploadModalProps) {
               placeholder="Enter patient diagnosis (optional)"
             />
 
-            {selectedFiles.length > 0 && (
-              <Typography variant="caption" color="warning.main">
-                Note: Image upload functionality is under development. 
-                Only the patient record will be created.
-              </Typography>
-            )}
-
             <Stack direction="row" spacing={2} mt={2} justifyContent="flex-end">
               <ButtonCustom 
                 label="Cancel" 

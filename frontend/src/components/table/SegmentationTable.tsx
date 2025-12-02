@@ -1,4 +1,3 @@
-// components/library/PatientLibraryTable.tsx
 import { Stack, IconButton, Tooltip } from "@mui/material";
 import { Visibility, Edit, ContentCut } from "@mui/icons-material";
 import ReusableTable, { type Column } from "../table/ReusableTable";
@@ -27,6 +26,8 @@ export default function SegmentationTable({
   onCrop,
   userRole,
 }: PatientLibraryTableProps) {
+
+    
   
   const columns: readonly Column<PatientRow>[] = [
     { id: "key_id", label: "Key ID", minWidth: 120 },
@@ -34,6 +35,11 @@ export default function SegmentationTable({
     { id: "images_count", label: "Images Count", minWidth: 120, align: "center" },
     { id: "mask_count", label: "Mask Count", minWidth: 120, align: "center" },
   ];
+
+    const canView = userRole === "Investigador" || userRole === "Admin";
+    const canEdit = userRole === "Investigador" || userRole === "Admin";
+    const canCrop = userRole === "Clínico" || userRole === "Admin";
+    
 
   return (
     <ReusableTable
@@ -45,7 +51,7 @@ export default function SegmentationTable({
       actionColumn={(row) => (
         <Stack direction="row" spacing={1} justifyContent="center">
           {/* Ver - Solo Investigador */}
-          {userRole === "Investigador" && (
+          {canView && (
             <Tooltip title="View Details">
               <IconButton size="small" color="primary" onClick={() => onView(row)}>
                 <Visibility fontSize="small" />
@@ -54,7 +60,7 @@ export default function SegmentationTable({
           )}
 
           {/* Recortar - Solo Clínico */}
-          {userRole === "Clinico" && (
+          {canCrop && (
             <Tooltip title="Segment/Crop">
               <IconButton 
                 size="small" 
@@ -66,39 +72,15 @@ export default function SegmentationTable({
             </Tooltip>
           )}
 
-          {/* Editar - Solo Investigador */}
-          {userRole === "Investigador" && (
+          {/* Editar - Solo Investigador */}    
+          {canEdit && (
             <Tooltip title="Edit Diagnosis">
               <IconButton size="small" sx={{ color: "orange" }} onClick={() => onEdit(row)}>
                 <Edit fontSize="small" />
               </IconButton>
             </Tooltip>
           )}
-
-          {/* Admin puede ver todo */}
-          {userRole === "Admin" && (
-            <>
-              <Tooltip title="View Details">
-                <IconButton size="small" color="primary" onClick={() => onView(row)}>
-                  <Visibility fontSize="small" />
-                </IconButton>
-              </Tooltip>
-              <Tooltip title="Segment/Crop">
-                <IconButton 
-                  size="small" 
-                  onClick={() => onCrop(row)}
-                  sx={{ color: '#444', '&:hover': { color: 'black' } }}
-                >
-                  <ContentCut fontSize="small" />
-                </IconButton>
-              </Tooltip>
-              <Tooltip title="Edit Diagnosis">
-                <IconButton size="small" sx={{ color: "orange" }} onClick={() => onEdit(row)}>
-                  <Edit fontSize="small" />
-                </IconButton>
-              </Tooltip>
-            </>
-          )}
+   
         </Stack>
       )}
     />

@@ -6,10 +6,11 @@ interface ButtonProps{
     onClick?: () => void;
     className?: string;
     disabled?: boolean;
+    sx?:any;
 }
 
 
-export default function ButtonCustom({label, type, onClick, className, disabled}: ButtonProps){
+export default function ButtonCustom({label, type, onClick, className, disabled, sx, ...props}: ButtonProps){
     return(
         <Button 
         type={type}
@@ -29,6 +30,7 @@ export default function ButtonCustom({label, type, onClick, className, disabled}
             }}
             className={className}
             fullWidth
+            {...props}
             >
                 {label}
         </Button>

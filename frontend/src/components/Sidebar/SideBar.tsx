@@ -6,18 +6,23 @@ import { SidebarFooter } from "./SidebarFooter";
 import { menuConfig } from "../../config/menuConfig";
 import { useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import logoDeepOptics from "../../assets/logoDeepOptics.png";
 
 export const Sidebar = () => {
   const [open, setOpen] = useState(false);
   const { roles, logout } = useAuth(); // ← Cambiar de 'role' a 'roles'
-
+  const navigate = useNavigate();
   const userRole = roles && roles.length > 0 ? roles[0] : null;
   const items = userRole ? menuConfig[userRole] || [] : [];
   
   const location = useLocation();
   const currentTitle = items.find(item => item.path === location.pathname);
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  }
 
   return (
     <>
@@ -42,7 +47,7 @@ export const Sidebar = () => {
 
         <SidebarMenu open={open} items={items} />
 
-        <SidebarFooter open={open} onLogout={logout} />
+        <SidebarFooter open={open} onLogout={handleLogout} />
       </Drawer>
     </>
   );

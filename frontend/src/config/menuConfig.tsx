@@ -11,20 +11,19 @@ export const menuConfig: Record<string, MenuItem[]> = {
     Admin: [
         { label: "Dashboard", path:"/dashboard", icon:<Dashboard />},
         {label: "Records", path:"/records", icon:<LibraryBooks />},
-        { label: "Carga de Imágenes", path:"/uploadImage", icon:<Image />},
-        { label: "Image Segmentation", path:"/segmentation", icon: <PhotoSizeSelectLarge />},
+        { label: "Segmentation", path:"/segmentation", icon:<Image />},
+        { label: "Segmentation Editor", path:"/segmentation-editor", icon: <PhotoSizeSelectLarge />},
         { label: "Accounts access", path:"/admin/dashboard", icon: <SupervisorAccount />},
     ],
-    Clinico: [
+    Clínico: [
         { label:"Dashboard" , path:"/dashboard", icon: <Dashboard />},
         { label:"Records" , path:"/records", icon: <LibraryBooks />},
-        { label: "Carga de Imágenes" , path:"/uploadImage", icon: <Image />},
-        { label: "Image Segmentation" , path:"/segmentation", icon: <PhotoSizeSelectLarge />},
+        { label: "Segmentation" , path:"/segmentation", icon: <Image />},
+        { label: "Segmentation Editor" , path:"/segmentation-editor", icon: <PhotoSizeSelectLarge />},
     ],
     Investigador: [
         {label: "Dashboard", path:"/dashboard", icon: <Dashboard />},
         {label: "Records", path:"/records", icon: <LibraryBooks />},
-        {label: "Carga de Imágenes", path:"/imageManagement", icon: <Image />},
-        {label: "Image Segmentation", path:"/segmentation", icon: <PhotoSizeSelectLarge />},
+        {label: "Segmentation", path:"/segmentation", icon: <Image />},
     ]
 }
