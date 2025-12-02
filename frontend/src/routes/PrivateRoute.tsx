@@ -13,14 +13,14 @@ export default function ProtectedRoute({ children, allowedRoles }: ProtectedRout
   // Verificar que el contexto existe
   if (!authContext) {
     console.error("ProtectedRoute debe estar dentro de un AuthProvider");
-    return <Navigate to="/login" />;
+    return <Navigate to="/" />;
   }
 
   const { isAuthenticated, roles } = authContext;
 
   // 1. Si no está autenticado, redirigir al login
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/" replace />;
   }
 
   // 2. Si no hay roles definidos, verificar si el usuario tiene al menos un rol
