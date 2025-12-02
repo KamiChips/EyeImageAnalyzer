@@ -56,10 +56,10 @@ export default function LoginForm(){
                 // Usar el array de roles del contexto (no localStorage)
                 if (roles.includes("Admin")) {
                     navigate("/admin/dashboard");
-                } else if (roles.includes("Clinico")) {
-                    navigate("/home");
+                } else if (roles.includes("Clínico")) {
+                    navigate("/dashboard");
                 } else if (roles.includes("Investigador")) {
-                    navigate("/home");
+                    navigate("/dashboard");
                 } else {
                     navigate("/");
                 }

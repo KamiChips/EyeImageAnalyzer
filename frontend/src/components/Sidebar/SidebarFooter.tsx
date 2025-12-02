@@ -8,6 +8,8 @@ export const SidebarFooter = ({
   open: boolean;
   onLogout: () => void;
 }) => {
+ 
+
   return (
     <Box
   sx={{

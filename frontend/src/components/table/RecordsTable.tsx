@@ -132,7 +132,7 @@ export default function RecordsTable() {
             </IconButton>
             <IconButton 
               onClick={() => handleEdit(row.key_id)} 
-              color="secondary"
+              color="warning"
               title="Editar registro"
               size="small"
             >

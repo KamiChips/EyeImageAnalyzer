@@ -156,10 +156,9 @@ export default function PatientLibraryPage() {
     await loadPatientDetails(row.key_id);
   };
 
-  const handleCrop = (row: PatientRow) => {
-    // Navegar a la página de segmentación con el patient key
-    navigate(`/segmentation?keyId=${row.key_id}`);
-  };
+    const handleCrop = async (row: PatientRow) => {
+        navigate(`/segmentation-editor`, { state: row });
+    };
 
   const handleCloseModal = () => {
     setModalOpen(false);

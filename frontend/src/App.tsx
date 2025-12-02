@@ -6,6 +6,7 @@ import AdminPage from "./pages/admin/AdminPage";
 import RecordsPage from "./pages/RecordsPage";
 import Dashboard from "./pages/Dashboard";
 import PatientLibraryPage from "./pages/SegmentatiosPage";
+import SegmentationEditorPage from "./pages/SegmentationEditorPage";
 
 function App() {
 
@@ -18,6 +19,7 @@ function App() {
           <Route path="/records" element={<RecordsPage />}/>
           <Route path="/dashboard" element={<Dashboard />}/>
           <Route path="/segmentation" element={<PatientLibraryPage />}/>
+          <Route path="/segmentation-editor" element={<SegmentationEditorPage />}/>
         </Routes>
       </Router>
     </ThemeProvider>

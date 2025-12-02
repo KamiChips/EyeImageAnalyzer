@@ -18,8 +18,10 @@
     "axios": "^1.12.2",
     "dotenv": "^17.2.3",
     "jwt-decode": "^4.0.0",
+    "konva": "^10.0.12",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-konva": "^19.2.1",
     "react-router-dom": "^7.9.5",
     "tailwindcss": "^4.1.15"
   },
