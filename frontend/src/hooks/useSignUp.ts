@@ -6,11 +6,13 @@ export const useSignup = () => {
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
 
+  // 1. CAMBIO AQUÍ: Agregamos 'role' a la definición de tipos
   const signup = async (data: {
     nombre: string;
     apellido: string;
     email: string;
     password: string;
+    role: string; // <--- ¡Esto faltaba!
   }) => {
     setLoading(true);
     setErrorMsg("");
@@ -22,9 +24,9 @@ export const useSignup = () => {
         name: data.nombre,
         lastname: data.apellido,
         email: data.email,
-        passwordHash: data.password
+        passwordHash: data.password,
+        role: data.role // 2. CAMBIO AQUÍ: Enviamos el rol al backend
       };
-
 
       await signupRequest(signupData);
       setSuccessMsg("Request sent successfully.");
