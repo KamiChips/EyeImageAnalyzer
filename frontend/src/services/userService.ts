@@ -1,4 +1,4 @@
-import http from "./http";
+import http from "./api";
 
 export const signup = (data: any) => http.post(`/signup`, data);
 export const login = (data: any) => http.post(`/login`, data);

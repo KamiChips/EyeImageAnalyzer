@@ -21,6 +21,8 @@ import jwt from 'jsonwebtoken';
 
 // Import service for retrieving user role information for JWT generation.
 import { getUserRoleNamesService } from "../Models/UserRole.js";
+import { getAllRolesService } from "../Models/Role.js";
+import { assignRoleToUserService } from "../Models/UserRole.js";
 
 // Asynchronously generate a salt for password hashing with a complexity factor of 10.
 // This is done once at startup for efficiency.
@@ -36,33 +38,44 @@ const salt = await bcrypt.genSalt(10);
  * @param {function} next - Express next middleware function for error handling.
  */
 export const signup = async (req:any, res:any, next:any) => {
-    // Extract user registration details from the request body.
+    // Extraemos también el 'role'
     const name = req.body.name;
     const lastname = req.body.lastname;
     const email = req.body.email;
-    const password = req.body.passwordHash; // Note: 'passwordHash' is misleading; this is the plain text password input.
+    const password = req.body.passwordHash;
+    const roleName = req.body.role; // <--- NUEVO CAMPO ESPERADO (ej: "Clínico")
 
-    // Input validation: Check for missing required fields.
-    if (!name || !lastname || !email || !password){
-        return handleResponse(res, 400, "Missing requires fields", {name, lastname, email, password});
+    if (!name || !lastname || !email || !password || !roleName){
+        return handleResponse(res, 400, "Missing required fields (including role)", {name, lastname, email, password, roleName});
     }
 
     try{
-        // Check if a user with the provided email already exists to prevent duplication.
-        const existingUser =await getUserByEmailService(email);
+        const existingUser = await getUserByEmailService(email);
         if (existingUser){
-            // Return a 409 Conflict status if the email is already in use.
             return handleResponse(res, 409, "User with this email already exists");
         }
 
-        // Generate the hash of the plain text password using the pre-generated salt.
         const hashedPassword = await bcrypt.hash(password, salt);
 
-        // Call the service to create the new user record with the hashed password.
+        // 1. CREAR EL USUARIO
         const newUser = await createUserService(name, lastname, email, hashedPassword);
         
-        // Respond with a 201 Created status upon successful registration.
-        handleResponse(res, 201, "User created successfully", newUser);
+        // 2. BUSCAR EL ID DEL ROL SELECCIONADO
+        // Obtenemos todos los roles de la BD para encontrar el ID correcto
+        const allRoles = await getAllRolesService();
+        // Buscamos el rol que coincida con el nombre (ej: "Clínico" o "Investigador")
+        const selectedRole = allRoles.find((r: any) => r.role_name === roleName);
+
+        if (selectedRole) {
+             // 3. ASIGNAR EL ROL AL USUARIO
+             // Usamos el ID del usuario recién creado y el ID del rol encontrado
+             await assignRoleToUserService(selectedRole.role_id, newUser.user_id);
+        } else {
+            console.warn(`Rol '${roleName}' no encontrado. El usuario se creó sin rol.`);
+        }
+
+        // Devolvemos éxito
+        handleResponse(res, 201, "User created and role assigned successfully", newUser);
 
     }catch(err){
         next(err);
@@ -113,6 +126,8 @@ export const login = async (req:any, res:any, next:any) => {
 
         // 5. Respond with a 200 OK status, the token, and the user's data.
         return handleResponse(res, 200, "Login successful", { token, user });
+
+        
         
     } catch (error) {
         next(error);

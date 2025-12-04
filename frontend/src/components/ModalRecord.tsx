@@ -5,7 +5,10 @@ import ButtonCustom from './Button';
 import SelectField from './SelectedField';
 import InputTextField from './InputText';
 import SnackbarMsg from './SnackbarMsg';
+// Asegúrate de importar tu servicio de imágenes y el hook de autenticación
 import { createPatientKey } from '../services/recordsService';
+import { imageService } from '../services/api'; 
+import { useAuth } from '../hooks/useAuth';
 
 interface UploadModalProps {
   open: boolean;
@@ -13,6 +16,8 @@ interface UploadModalProps {
 }
 
 export default function UploadImagesModal({ open, onClose }: UploadModalProps) {
+  const { user } = useAuth(); // Obtenemos el usuario actual para enviar su ID
+  
   const [secureKey, setSecureKey] = useState("");
   const [eye, setEye] = useState("");
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
@@ -84,24 +89,54 @@ export default function UploadImagesModal({ open, onClose }: UploadModalProps) {
       return;
     }
 
+    if (!user?.user_id) {
+        setSnackbar({
+          open: true,
+          message: "User session not found. Please login again.",
+          severity: "error",
+        });
+        return;
+    }
+
     setLoading(true);
     try {
-      // 1. Crear PatientKey
+      // 1. Crear el registro del paciente (PatientKey)
       const keyResponse = await createPatientKey({
         secure_key: secureKey,
       });
 
-      console.log("PatientKey created:", keyResponse.data);
+      // Obtenemos el ID del key recién creado
+      // NOTA: Verifica si tu backend devuelve el objeto directo o dentro de .data
+      const newKeyId = keyResponse.data.key_id || keyResponse.data.data?.key_id; 
 
-      // 2. TODO: Implementar subida de imágenes a S3 cuando esté listo
-      if (selectedFiles.length > 0) {
-        console.log(`${selectedFiles.length} file(s) selected, but image upload is not yet implemented`);
-        // TODO: Aquí irá la lógica para subir a S3 y crear registros de imagen
+      console.log("PatientKey created with ID:", newKeyId);
+
+      // 2. Subir las imágenes una por una vinculadas a ese Key
+      if (selectedFiles.length > 0 && newKeyId) {
+        
+        // Iteramos sobre cada archivo seleccionado
+        for (const file of selectedFiles) {
+            const formData = new FormData();
+            
+            // --- AQUÍ ESTÁ LA CLAVE PARA MULTER ---
+            // El nombre 'image' debe coincidir con upload.single('image') del backend
+            formData.append('image', file); 
+            
+            // Datos adicionales que pide tu ImageController
+            formData.append('taken_date', date);
+            formData.append('taken_eye', eye);
+            formData.append('diagnosis', diagnosis);
+            formData.append('user_id', user.user_id); // El ID del usuario que sube la foto
+            formData.append('key_id', newKeyId);      // El ID del registro que acabamos de crear
+
+            // Enviamos al backend
+            await imageService.upload(formData);
+        }
       }
 
       setSnackbar({
         open: true,
-        message: "Record created successfully",
+        message: "Records and images uploaded successfully!",
         severity: "success",
       });
 
@@ -118,7 +153,6 @@ export default function UploadImagesModal({ open, onClose }: UploadModalProps) {
 
     } catch (error: any) {
       console.error("Error uploading data:", error);
-      console.error("Error response:", error.response?.data);
       
       setSnackbar({
         open: true,
@@ -233,7 +267,6 @@ export default function UploadImagesModal({ open, onClose }: UploadModalProps) {
 
           {/* Formulario */}
           <Stack spacing={2}>
-            {/* ✅ Usando InputTextField reutilizable */}
             <InputTextField
               label="Secure Key"
               type="text"
@@ -241,7 +274,6 @@ export default function UploadImagesModal({ open, onClose }: UploadModalProps) {
               onChange={(e) => setSecureKey(e.target.value)}
             />
 
-            {/* ✅ Usando SelectField reutilizable */}
             <SelectField
               label="Eye"
               value={eye}
@@ -253,7 +285,6 @@ export default function UploadImagesModal({ open, onClose }: UploadModalProps) {
               ]}
             />
 
-            {/* Campo de fecha (TextField nativo de MUI) */}
             <TextField
               label="Capture Date"
               type="date"
@@ -265,7 +296,6 @@ export default function UploadImagesModal({ open, onClose }: UploadModalProps) {
               }}
             />
 
-            {/* Campo de diagnóstico (TextField nativo de MUI con multiline) */}
             <TextField
               label="Diagnosis"
               multiline
